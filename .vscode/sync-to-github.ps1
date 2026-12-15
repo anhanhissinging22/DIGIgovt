@@ -57,17 +57,17 @@ try {
         } while (([DateTime]::UtcNow - $lastChange).TotalSeconds -lt 3)
 
         $workingChanges = git status --porcelain --untracked-files=all
-        if (-not $workingChanges) { continue }
+        if ($workingChanges) {
+            git add --all
+            if ($LASTEXITCODE -ne 0) { Write-Warning 'git add failed; the next file save will retry.'; continue }
 
-        git add --all
-        if ($LASTEXITCODE -ne 0) { Write-Warning 'git add failed; the next file save will retry.'; continue }
-
-        git diff --cached --quiet
-        if ($LASTEXITCODE -eq 0) { continue }
-
-        $commitMessage = 'Auto-sync from VS Code: ' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
-        git commit -m $commitMessage
-        if ($LASTEXITCODE -ne 0) { Write-Warning 'git commit failed; check Git identity or resolve the reported issue.'; continue }
+            git diff --cached --quiet
+            if ($LASTEXITCODE -ne 0) {
+                $commitMessage = 'Auto-sync from VS Code: ' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
+                git commit -m $commitMessage
+                if ($LASTEXITCODE -ne 0) { Write-Warning 'git commit failed; check Git identity or resolve the reported issue.'; continue }
+            }
+        }
 
         git pull --rebase --autostash origin $branch
         if ($LASTEXITCODE -ne 0) { Write-Warning 'GitHub has changes that could not be rebased automatically. Resolve the conflict, then sync again.'; continue }
