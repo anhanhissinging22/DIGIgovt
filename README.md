@@ -1,2 +1,1 @@
-# DIGIgovt
-DIGIgovt — official website for digital government solutions
+DIGIgovt - official website for digital government solutions
