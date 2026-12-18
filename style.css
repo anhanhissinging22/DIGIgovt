@@ -229,6 +229,16 @@ main > .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr
 .features p { margin-bottom: 0; color: var(--ink-soft); font-size: .92rem; }
 main > .section { margin: 0; padding-top: 64px; padding-bottom: 64px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: var(--surface); }
 main > .section:nth-of-type(even) { background: var(--canvas); }
+.implementation-process { background: var(--canvas) !important; }
+.implementation-process ol { position: relative; display: grid; max-width: 760px; gap: 0; margin: 28px auto 0; padding: 0; color: var(--ink); counter-reset: process-step; list-style: none; }
+.implementation-process ol::before { position: absolute; top: 24px; bottom: 24px; left: 21px; width: 5px; border-radius: 3px; background: var(--primary-dark); content: ""; }
+.implementation-process li { position: relative; display: grid; min-height: 92px; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 24px; padding: 12px 0; counter-increment: process-step; }
+.implementation-process li::before { position: relative; z-index: 1; display: grid; width: 48px; height: 48px; place-items: center; border: 3px solid var(--canvas); border-radius: 50%; color: var(--ink); background: #b8bbb9; content: counter(process-step); font-size: .95rem; font-weight: 500; }
+.implementation-process li::after { position: absolute; right: 0; bottom: 0; left: 72px; height: 1px; background: var(--line); content: ""; }
+.implementation-process li:last-child::after { display: none; }
+.implementation-process li { list-style: none; }
+.implementation-process ol li::marker { content: ""; }
+.implementation-process ol li { color: var(--ink-soft); }
 #tinh-nang { background: var(--canvas); }
 #tinh-nang > h2 { margin-bottom: 12px; font-size: clamp(1.8rem, 3.2vw, 2.5rem); }
 #tinh-nang > p { max-width: 68ch; margin-bottom: 24px; color: var(--ink-soft); }
