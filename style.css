@@ -335,6 +335,7 @@ main > .section.policies a { font-weight: 500; }
   .hero-image { min-height: 240px; }
   .hero-image img { height: 280px; }
   #about { gap: 24px; }
+  #about .section-heading { padding: 22px; }
   #about .about-content { padding: 20px; }
   .section-heading { margin-bottom: 28px; }
   .product-list, .solution-list, .advantage-list { grid-template-columns: 1fr; }
