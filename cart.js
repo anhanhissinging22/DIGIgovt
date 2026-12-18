@@ -111,7 +111,9 @@
     Object.entries(catalog[product].plans).forEach(([tier, plan]) => {
       const card = document.createElement('article');
       card.className = `plan-card plan-${tier}`;
-      card.innerHTML = `<p class="plan-tier">${tier[0].toUpperCase()}${tier.slice(1)}</p><h3>${plan.name.split(' – ')[1]}</h3><div class="plan-price"><span>Triển khai</span><strong>${money(plan.deployment)}</strong><span>Bản quyền / năm</span><strong>${money(plan.license)}</strong><div><span>Tổng năm đầu</span><strong>${money(plan.deployment + plan.license)}</strong></div></div>${plan.scale ? `<p class="plan-scale">${plan.scale}</p>` : ''}<ul>${plan.features.map(feature => `<li>${feature}</li>`).join('')}</ul>${plan.fit ? `<p class="plan-fit">${plan.fit}</p>` : ''}<button class="cart-add plan-add" type="button" data-cart-product="${product}" data-cart-tier="${tier}">Thêm gói vào giỏ</button>`;
+      const scale = plan.scale ? `<p class="plan-scale">${plan.scale}</p>` : '<p class="plan-scale plan-scale-empty" aria-hidden="true"></p>';
+      const fit = plan.fit ? `<p class="plan-fit">${plan.fit}</p>` : '<p class="plan-fit plan-fit-empty" aria-hidden="true"></p>';
+      card.innerHTML = `<p class="plan-tier">${tier[0].toUpperCase()}${tier.slice(1)}</p><h3>${plan.name.split(' – ')[1]}</h3><div class="plan-price"><span>Triển khai</span><strong>${money(plan.deployment)}</strong><span>Bản quyền / năm</span><strong>${money(plan.license)}</strong><div><span>Tổng năm đầu</span><strong>${money(plan.deployment + plan.license)}</strong></div></div>${scale}<ul>${plan.features.map(feature => `<li>${feature}</li>`).join('')}</ul>${fit}<button class="cart-add plan-add" type="button" data-cart-product="${product}" data-cart-tier="${tier}">Thêm gói vào giỏ</button>`;
       grid.append(card);
     });
     document.querySelector('#dang-ky').before(section);
