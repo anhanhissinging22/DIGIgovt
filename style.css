@@ -313,6 +313,8 @@ main > .section.policies a { font-weight: 500; }
   main > .hero { min-height: 0; }
   main > .features { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   body > footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-project { grid-column: 1 / 2; }
+  .footer-members { grid-column: 2 / 3; }
   .document-page .related-articles { grid-template-columns: 1fr; }
   .district-article-page main.article-layout { grid-template-columns: minmax(0, 1fr) 240px; }
 }
@@ -363,7 +365,7 @@ main > .section.policies a { font-weight: 500; }
   .hero-content > a { width: 100%; }
   .hero-content > a + a { margin: 8px 0 0; }
   body > footer { grid-template-columns: 1fr; }
-  .footer-brand, .footer-contact, .footer-bottom { grid-column: 1; }
+  .footer-brand, .footer-contact, .footer-project, .footer-members, .footer-bottom { grid-column: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
