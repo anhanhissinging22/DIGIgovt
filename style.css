@@ -163,8 +163,9 @@ main > section { padding: 80px max(24px, calc((100vw - var(--container)) / 2)); 
 .solution-list p, .advantage-list p { margin-bottom: 0; color: var(--ink-soft); font-size: .92rem; }
 #advantages { padding-top: 24px; }
 
-#contact { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 56px; color: var(--ink); background: var(--canvas); }
+#contact { display: grid; grid-template-columns: .9fr 1.1fr; align-items: start; gap: 56px; color: var(--ink); background: var(--canvas); }
 #contact h2, #contact h3 { color: var(--ink); }
+.contact-content { position: sticky; top: 96px; align-self: start; }
 .contact-content > p:first-child { color: var(--primary-dark); }
 .contact-content h2 { max-width: 15ch; margin-bottom: 16px; font-size: clamp(2rem, 3.6vw, 2.9rem); font-weight: 500; letter-spacing: -.02em; }
 .contact-content > p:not(:first-child) { max-width: 48ch; margin-bottom: 24px; color: var(--ink-soft); }
@@ -338,6 +339,7 @@ main > .section.policies a { font-weight: 500; }
   body > header nav { order: 3; width: 100%; flex-basis: 100%; }
   body > header nav ul { justify-content: flex-start; }
   #home, #about, #contact { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .contact-content { top: 164px; }
   .product-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .advantage-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   main > .hero { min-height: 0; }
@@ -358,6 +360,7 @@ main > .section.policies a { font-weight: 500; }
   body > header nav a { min-height: 36px; padding: 6px 8px; font-size: .85rem; }
   main > section { padding: 56px 20px; }
   #home, #about, #contact { grid-template-columns: 1fr; }
+  .contact-content { position: static; }
   #home { gap: 28px; padding-top: 48px; }
   .hero-content h2 { max-width: 18ch; font-size: clamp(2.25rem, 10vw, 3rem); }
   .hero-image { min-height: 240px; }
