@@ -79,7 +79,7 @@
   const dialog = document.createElement('dialog');
   dialog.className = 'cart-dialog';
   dialog.setAttribute('aria-labelledby', 'cart-title');
-  dialog.innerHTML = `<div class="cart-panel"><div class="cart-heading"><div><p class="cart-kicker">Danh sách quan tâm</p><h2 id="cart-title">Giỏ tư vấn</h2></div><button class="cart-close" type="button" aria-label="Đóng giỏ tư vấn">×</button></div><p class="cart-intro">Gom gói dịch vụ để trao đổi với DIGIgovt</p><p class="cart-empty">Giỏ tư vấn đang trống</p><ul class="cart-items" aria-live="polite"></ul><div class="cart-grand-total" hidden></div><div class="cart-footer"><button class="cart-clear" type="button">Xóa danh sách</button><button class="cart-continue" type="button">Điền vào form tư vấn</button></div></div>`;
+  dialog.innerHTML = `<div class="cart-panel"><div class="cart-heading"><div><p class="cart-kicker">Các gói đã chọn</p><h2 id="cart-title">Giỏ hàng</h2></div><button class="cart-close" type="button" aria-label="Đóng giỏ hàng">×</button></div><p class="cart-intro">Tổng hợp sản phẩm để gửi yêu cầu tư vấn đến DIGIgovt</p><p class="cart-empty">Giỏ hàng đang trống</p><ul class="cart-items" aria-live="polite"></ul><div class="cart-grand-total" hidden></div><div class="cart-footer"><button class="cart-clear" type="button">Xóa danh sách</button><button class="cart-continue" type="button">Điền vào form tư vấn</button></div></div>`;
   document.body.append(dialog);
 
   const headerActions = document.querySelector('.header-actions');
@@ -88,8 +88,8 @@
     trigger.className = 'cart-trigger';
     trigger.type = 'button';
     trigger.setAttribute('aria-haspopup', 'dialog');
-    trigger.setAttribute('aria-label', 'Mở giỏ tư vấn');
-    trigger.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Giỏ tư vấn</span><span class="cart-count" aria-live="polite">0</span>`;
+    trigger.setAttribute('aria-label', 'Mở giỏ hàng');
+    trigger.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Giỏ hàng</span><span class="cart-count" aria-live="polite">0</span>`;
     headerActions.prepend(trigger);
     trigger.addEventListener('click', () => dialog.showModal());
     dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
@@ -144,6 +144,20 @@
       li.innerHTML = '<a href="#bundles">Gói kết hợp</a>';
       nav.append(li);
     }
+  }
+
+  function mountHomepagePrices() {
+    document.querySelectorAll('.product-card').forEach(card => {
+      const heading = card.querySelector('h3')?.textContent.trim().toLowerCase() || '';
+      const product = heading.includes('neighbour') ? 'neighbourhood' : heading.includes('land') ? 'land' : heading.includes('house') ? 'house' : null;
+      if (!product || card.querySelector('.product-price-summary')) return;
+      const rows = Object.entries(catalog[product].plans).map(([tier, plan]) => `<li><span>${tier[0].toUpperCase()}${tier.slice(1)}</span><strong>${money(plan.deployment + plan.license)}</strong></li>`).join('');
+      const prices = document.createElement('div');
+      prices.className = 'product-price-summary';
+      prices.innerHTML = `<p>Giá năm đầu <span>(triển khai + bản quyền)</span></p><ul>${rows}</ul><a href="${product === 'neighbourhood' ? 'digineighbourhood.html' : product === 'land' ? 'digiland.html' : 'digihouse.html'}#goi-dich-vu">Chi tiết bảng giá</a>`;
+      const action = card.querySelector('.product-content > a');
+      action?.before(prices);
+    });
   }
 
   function save() { try { localStorage.setItem(storageKey, JSON.stringify(items)); } catch { /* Keep the cart available for this page view. */ } }
@@ -249,6 +263,7 @@
 
   mountPricing();
   mountBundles();
+  mountHomepagePrices();
   document.querySelectorAll('.product-card').forEach(card => {
     const heading = card.querySelector('h3')?.textContent.trim().toLowerCase() || '';
     const product = heading.includes('neighbour') ? 'neighbourhood' : heading.includes('land') ? 'land' : heading.includes('house') ? 'house' : null;
