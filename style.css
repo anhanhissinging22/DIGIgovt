@@ -478,8 +478,10 @@ main > .section.policies a { font-weight: 500; }
   .plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 680px) {
+  #tinh-nang { grid-template-columns: 1fr; }
   .plan-grid, .bundle-grid { grid-template-columns: 1fr; }
   .plan-card, .bundle-card { padding: 20px; }
+  .feature-group { padding: 20px; }
   .price-link { margin: 8px 0 0; }
   .bundle-card h3 { min-height: 0; }
 }
