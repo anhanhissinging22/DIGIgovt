@@ -45,6 +45,7 @@
     trigger.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Giỏ tư vấn</span><span class="cart-count" aria-live="polite">0</span>`;
     headerActions.prepend(trigger);
     trigger.addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
   }
 
   document.querySelectorAll('.product-card').forEach(card => {
@@ -89,8 +90,13 @@
   continueButton.addEventListener('click', () => {
     const form = document.querySelector('#contact form, #dang-ky form');
     const field = form?.querySelector('#message, #description, textarea');
-    if (!items.length || !form || !field) return;
+    if (!items.length) return;
     const summary = `Các giải pháp quan tâm:\n${items.map(id => `- ${catalog[id].name}`).join('\n')}`;
+    if (!form || !field) {
+      try { sessionStorage.setItem('digigovt-pending-consultation', summary); } catch { /* Continue to the form even if storage is unavailable. */ }
+      window.location.href = 'index.html#contact';
+      return;
+    }
     field.value = field.value.trim() ? `${field.value.trim()}\n\n${summary}` : summary;
     const select = form.querySelector('select');
     if (items.length === 1 && select && Array.from(select.options).some(option => option.value === catalog[items[0]].value)) {
@@ -149,4 +155,13 @@
     render();
   });
   render();
+  try {
+    const pending = sessionStorage.getItem('digigovt-pending-consultation');
+    const form = document.querySelector('#contact form');
+    const field = form?.querySelector('#message, textarea');
+    if (pending && field) {
+      field.value = field.value.trim() ? `${field.value.trim()}\n\n${pending}` : pending;
+      sessionStorage.removeItem('digigovt-pending-consultation');
+    }
+  } catch { /* The form remains available without cross-page prefilling. */ }
 })();
