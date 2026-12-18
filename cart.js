@@ -138,12 +138,6 @@
       grid.append(card);
     });
     products.after(section);
-    const nav = document.querySelector('body > header nav ul');
-    if (nav && !nav.querySelector('a[href="#bundles"]')) {
-      const li = document.createElement('li');
-      li.innerHTML = '<a href="#bundles">Gói kết hợp</a>';
-      nav.append(li);
-    }
   }
 
   function mountHomepagePrices() {
