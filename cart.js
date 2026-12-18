@@ -137,7 +137,7 @@
       card.innerHTML = `<p class="plan-tier">Gói kết hợp</p><h3>${bundle.name}</h3><p class="bundle-discount">${id === 'complete' ? 'Giảm 12% phí triển khai · Giảm 10% bản quyền năm đầu' : 'Giảm 8% phí triển khai · Giảm 5% bản quyền hằng năm của sản phẩm thứ hai'}</p><div class="bundle-selects">${tierSelect()}</div><div class="bundle-products-included"><span>Sản phẩm trong gói</span><ul>${bundle.products.map(product => `<li>${catalog[product].name}</li>`).join('')}</ul></div><div class="bundle-total"><span>Ước tính năm đầu</span><strong data-bundle-total></strong></div><button class="cart-add" type="button" data-cart-bundle="${id}">Thêm bộ giải pháp vào giỏ</button>`;
       grid.append(card);
     });
-    products.after(section);
+    products.querySelector('.product-list')?.after(section);
   }
 
   function mountHomepagePrices() {
