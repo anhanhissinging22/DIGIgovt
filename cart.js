@@ -128,7 +128,7 @@
     const section = document.createElement('section');
     section.id = 'bundles';
     section.className = 'bundles-section';
-    section.innerHTML = `<div class="section-heading"><p>Gói giải pháp kết hợp</p><h2>DIGIgovt Duo và Complete</h2><p>Chọn cấp gói cho từng sản phẩm để xem ước tính năm đầu và thêm vào giỏ hàng.</p></div><div class="bundle-grid"></div><p class="bundle-note">Duo giảm phí trên sản phẩm thứ hai. Complete giảm trên tổng phí triển khai và bản quyền năm đầu.</p>`;
+    section.innerHTML = `<div class="section-heading"><p>Gói giải pháp kết hợp</p><h2>DIGIgovt Duo và Complete</h2><p>Mỗi gói áp dụng cùng một hạng Basic, Professional hoặc Enterprise cho tất cả sản phẩm đi kèm.</p></div><div class="bundle-grid"></div><p class="bundle-note">Duo giảm phí trên sản phẩm thứ hai. Complete giảm trên tổng phí triển khai và bản quyền năm đầu.</p>`;
     const grid = section.querySelector('.bundle-grid');
     Object.entries(bundleDefs).forEach(([id, bundle]) => {
       const card = document.createElement('article');
