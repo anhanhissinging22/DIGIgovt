@@ -134,7 +134,7 @@
       const card = document.createElement('article');
       card.className = 'bundle-card';
       card.dataset.bundleId = id;
-      card.innerHTML = `<p class="plan-tier">Gói kết hợp</p><h3>${bundle.name}</h3><p class="bundle-discount">${id === 'complete' ? 'Giảm 12% phí triển khai · Giảm 10% bản quyền năm đầu' : 'Giảm 8% phí triển khai · Giảm 5% bản quyền sản phẩm thứ hai'}</p><div class="bundle-selects">${bundle.products.map(tierSelect).join('')}</div><div class="bundle-total"><span>Ước tính năm đầu</span><strong data-bundle-total></strong></div><button class="cart-add" type="button" data-cart-bundle="${id}">Thêm bộ giải pháp vào giỏ</button>`;
+      card.innerHTML = `<p class="plan-tier">Gói kết hợp</p><h3>${bundle.name}</h3><p class="bundle-discount">${id === 'complete' ? 'Giảm 12% phí triển khai · Giảm 10% bản quyền năm đầu' : 'Giảm 8% phí triển khai · Giảm 5% bản quyền hằng năm của sản phẩm thứ hai'}</p><div class="bundle-selects">${bundle.products.map(tierSelect).join('')}</div><div class="bundle-total"><span>Ước tính năm đầu</span><strong data-bundle-total></strong></div><button class="cart-add" type="button" data-cart-bundle="${id}">Thêm bộ giải pháp vào giỏ</button>`;
       grid.append(card);
     });
     products.after(section);
