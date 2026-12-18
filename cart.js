@@ -1,38 +1,85 @@
 (() => {
   const catalog = {
-    neighbourhood: { name: 'DIGIneighbourhood', value: 'DIGIneighbour' },
-    land: { name: 'DIGIland', value: 'DIGIland' },
-    house: { name: 'DIGIhouse', value: 'DIGIhouse' },
+    neighbourhood: {
+      name: 'DIGIneighbourhood', value: 'DIGIneighbour',
+      plans: {
+        basic: { name: 'Basic – Quản lý cơ bản', deployment: 69000000, license: 36000000, scale: 'Tối đa 10 tổ dân phố, 50 tài khoản', fit: 'UBND xã/phường quy mô nhỏ hoặc triển khai thử nghiệm', features: ['Quản lý thông tin tổ dân phố, địa bàn và địa chỉ', 'Quản lý cán bộ và tổ chức đoàn thể', 'Quản lý thông tin cơ sở thuộc phạm vi quản lý', 'Báo cáo, thống kê cơ bản', 'Quản lý tài khoản và phân quyền'] },
+        professional: { name: 'Professional – Quản trị toàn diện', deployment: 129000000, license: 60000000, scale: 'Tối đa 30 tổ dân phố, 200 tài khoản', fit: 'UBND xã/phường có nhu cầu quản lý nhiều nghiệp vụ', features: ['Bao gồm toàn bộ Basic', 'Quản lý nhiệm vụ, tiến độ, hoạt động và sự kiện cộng đồng', 'Quản lý nhà văn hóa, cơ sở vật chất và cơ sở cho thuê', 'Quản lý di tích, cơ sở tôn giáo, câu lạc bộ và tổ chức xã hội', 'Báo cáo tổng hợp theo tổ dân phố', 'Phân quyền theo cấp tổ chức, theo dõi lịch sử cập nhật'] },
+        enterprise: { name: 'Enterprise – Quản trị tập trung cấp phường', deployment: 219000000, license: 96000000, scale: 'Không giới hạn tổ dân phố theo hợp đồng, tối đa 500 tài khoản', fit: 'UBND phường có nhiều tổ dân phố và nhu cầu quản trị tập trung', features: ['Bao gồm toàn bộ Professional', 'Dashboard toàn phường, quản lý dữ liệu tập trung', 'Phân quyền đa cấp, báo cáo và thống kê nâng cao', 'Xuất biểu mẫu tùy chỉnh, tích hợp API được phép', 'Hỗ trợ kỹ thuật ưu tiên, tùy chỉnh quy trình nghiệp vụ'] },
+      },
+    },
+    land: {
+      name: 'DIGIland', value: 'DIGIland',
+      plans: {
+        basic: { name: 'Basic – Quản lý hồ sơ đất đai', deployment: 90000000, license: 48000000, scale: '', fit: 'Đơn vị cần số hóa và quản lý hồ sơ đất đai', features: ['Quản lý thửa đất, mã giấy chứng nhận và chủ sử dụng', 'Quản lý hồ sơ địa chính dạng số', 'Lưu trữ tài liệu, hình ảnh và tra cứu hồ sơ', 'Tìm kiếm theo mã giấy chứng nhận', 'Thống kê cơ bản'] },
+        professional: { name: 'Professional – Quản lý dữ liệu địa chính', deployment: 180000000, license: 96000000, scale: '', fit: 'Cơ quan có nhiều hồ sơ và cán bộ cùng khai thác dữ liệu', features: ['Bao gồm toàn bộ Basic', 'Quản lý lịch sử biến động dữ liệu và hồ sơ', 'Nhiều tài liệu cho một thửa đất, quản lý người sử dụng đất', 'Tra cứu, lọc dữ liệu và quy trình cập nhật nâng cao', 'Phân quyền nghiệp vụ, nhật ký thao tác', 'Báo cáo nâng cao, nhập dữ liệu hàng loạt'] },
+        enterprise: { name: 'Enterprise – Quản trị dữ liệu đất đai nâng cao', deployment: 320000000, license: 160000000, scale: '', fit: 'Cơ quan quản lý tập trung và khai thác dữ liệu không gian', features: ['Bao gồm toàn bộ Professional', 'Tích hợp GIS, hiển thị thửa đất và quản lý dữ liệu không gian', 'Tích hợp API với hệ thống bên ngoài', 'Phân quyền chuyên sâu, nhật ký kiểm toán', 'Báo cáo tùy chỉnh, di chuyển dữ liệu từ hệ thống cũ', 'Hỗ trợ ưu tiên và tùy chỉnh quy trình nghiệp vụ'] },
+      },
+    },
+    house: {
+      name: 'DIGIhouse', value: 'DIGIhouse',
+      plans: {
+        basic: { name: 'Basic – Quản lý tài sản', deployment: 60000000, license: 36000000, scale: 'Tối đa 50 cơ sở, 30 tài khoản', fit: '', features: ['Quản lý cơ sở, nhà ở và tài sản', 'Quản lý chủ sở hữu và người thuê', 'Theo dõi tình trạng khai thác', 'Tra cứu thông tin và báo cáo cơ bản'] },
+        professional: { name: 'Professional – Quản lý khai thác và cho thuê', deployment: 120000000, license: 72000000, scale: 'Tối đa 200 cơ sở, 100 tài khoản', fit: 'Đơn vị quản lý nhà ở, cơ sở vật chất và hoạt động cho thuê', features: ['Bao gồm toàn bộ Basic', 'Quản lý nhiều cơ sở, chủ sở hữu và lượt thuê', 'Theo dõi thời hạn, lịch sử, hợp đồng và gia hạn thuê', 'Quản lý người thuê, tình trạng trống và sức chứa', 'Báo cáo tình hình khai thác'] },
+        enterprise: { name: 'Enterprise – Quản trị tài sản tập trung', deployment: 220000000, license: 120000000, scale: 'Tối đa 1.000 cơ sở, 500 tài khoản', fit: '', features: ['Bao gồm toàn bộ Professional', 'Quản lý nhiều đơn vị, danh mục và biến động tài sản', 'Báo cáo hiệu suất khai thác, quy trình phê duyệt', 'Phân quyền theo đơn vị, dashboard tổng hợp', 'API tích hợp, hỗ trợ ưu tiên', 'Tùy chỉnh biểu mẫu báo cáo'] },
+      },
+    },
+  };
+  const bundleDefs = {
+    duo01: { name: 'Duo 01 – Quản trị địa bàn', products: ['neighbourhood', 'house'], installDiscountSecond: .08, licenseDiscountSecond: .05 },
+    duo02: { name: 'Duo 02 – Quản lý đất đai và nhà ở', products: ['land', 'house'], installDiscountSecond: .08, licenseDiscountSecond: .05 },
+    duo03: { name: 'Duo 03 – Quản trị chính quyền cơ sở', products: ['neighbourhood', 'land'], installDiscountSecond: .08, licenseDiscountSecond: .05 },
+    complete: { name: 'DIGIgovt Complete', products: ['neighbourhood', 'land', 'house'], installDiscountAll: .12, licenseDiscountAll: .10 },
   };
   const storageKey = 'digigovt-consultation-cart';
   let items = [];
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
-    items = Array.isArray(saved) ? saved.filter(id => catalog[id]) : [];
-  } catch {
-    items = [];
+    items = Array.isArray(saved) ? saved.map(restoreItem).filter(Boolean) : [];
+  } catch { items = []; }
+
+  function restoreItem(saved) {
+    if (typeof saved === 'string' && catalog[saved]) return productItem(saved, 'basic');
+    if (!saved || typeof saved !== 'object' || !Array.isArray(saved.components)) return null;
+    if (!saved.components.every(part => catalog[part.product]?.plans[part.tier])) return null;
+    return saved;
+  }
+  function money(value) { return `${new Intl.NumberFormat('vi-VN').format(Math.round(value))} đồng`; }
+  function component(product, tier) { return { product, tier }; }
+  function productItem(product, tier) {
+    const plan = catalog[product].plans[tier];
+    return { id: `product:${product}:${tier}`, name: `${catalog[product].name} – ${plan.name}`, type: 'product', components: [component(product, tier)] };
+  }
+  function bundleItem(id, tiers) {
+    const bundle = bundleDefs[id];
+    return { id: `bundle:${id}:${tiers.join('-')}`, name: bundle.name, type: id === 'complete' ? 'complete' : 'duo', bundleId: id, components: bundle.products.map((product, index) => component(product, tiers[index])) };
+  }
+  function totals(item) {
+    const bundle = item.type === 'product' ? null : bundleDefs[item.bundleId];
+    let deployment = 0;
+    let license = 0;
+    item.components.forEach((part, index) => {
+      const plan = catalog[part.product].plans[part.tier];
+      let install = plan.deployment;
+      let annual = plan.license;
+      if (bundle?.installDiscountAll) install *= 1 - bundle.installDiscountAll;
+      else if (bundle?.installDiscountSecond && index === 1) install *= 1 - bundle.installDiscountSecond;
+      if (bundle?.licenseDiscountAll) annual *= 1 - bundle.licenseDiscountAll;
+      else if (bundle?.licenseDiscountSecond && index === 1) annual *= 1 - bundle.licenseDiscountSecond;
+      deployment += install;
+      license += annual;
+    });
+    return { deployment, license, yearOne: deployment + license };
+  }
+  function formatBreakdown(item) {
+    const total = totals(item);
+    return `Triển khai ${money(total.deployment)} · Bản quyền năm đầu ${money(total.license)} · Tổng năm đầu ${money(total.yearOne)}`;
   }
 
   const dialog = document.createElement('dialog');
   dialog.className = 'cart-dialog';
   dialog.setAttribute('aria-labelledby', 'cart-title');
-  dialog.innerHTML = `
-    <div class="cart-panel">
-      <div class="cart-heading">
-        <div>
-          <p class="cart-kicker">Danh sách quan tâm</p>
-          <h2 id="cart-title">Giỏ tư vấn</h2>
-        </div>
-        <button class="cart-close" type="button" aria-label="Đóng giỏ tư vấn">×</button>
-      </div>
-      <p class="cart-intro">Gom các giải pháp bạn muốn trao đổi với DIGIgovt</p>
-      <p class="cart-empty">Giỏ tư vấn đang trống</p>
-      <ul class="cart-items" aria-live="polite"></ul>
-      <div class="cart-footer">
-        <button class="cart-clear" type="button">Xóa danh sách</button>
-        <button class="cart-continue" type="button">Điền vào form tư vấn</button>
-      </div>
-    </div>`;
+  dialog.innerHTML = `<div class="cart-panel"><div class="cart-heading"><div><p class="cart-kicker">Danh sách quan tâm</p><h2 id="cart-title">Giỏ tư vấn</h2></div><button class="cart-close" type="button" aria-label="Đóng giỏ tư vấn">×</button></div><p class="cart-intro">Gom gói dịch vụ để trao đổi với DIGIgovt</p><p class="cart-empty">Giỏ tư vấn đang trống</p><ul class="cart-items" aria-live="polite"></ul><div class="cart-grand-total" hidden></div><div class="cart-footer"><button class="cart-clear" type="button">Xóa danh sách</button><button class="cart-continue" type="button">Điền vào form tư vấn</button></div></div>`;
   document.body.append(dialog);
 
   const headerActions = document.querySelector('.header-actions');
@@ -48,120 +95,174 @@
     dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
   }
 
-  document.querySelectorAll('.product-card').forEach(card => {
-    const heading = card.querySelector('h3')?.textContent.trim().toLowerCase();
-    const id = heading?.includes('neighbour') ? 'neighbourhood' : heading?.includes('land') ? 'land' : heading?.includes('house') ? 'house' : null;
-    const action = card.querySelector('.product-content > a');
-    if (id && action) addButton(id, action.parentElement, action);
-  });
-
-  const heroHeading = document.querySelector('.hero-copy h1');
-  if (heroHeading) {
-    const name = heroHeading.textContent.trim().toLowerCase();
-    const id = name.includes('neighbour') ? 'neighbourhood' : name.includes('land') ? 'land' : name.includes('house') ? 'house' : null;
-    const action = document.querySelector('.hero-copy .primary-link');
-    if (id && action) addButton(id, action.parentElement, action);
+  function tierSelect(product) {
+    return `<label>${catalog[product].name}<select class="bundle-tier" data-product="${product}" aria-label="Chọn gói ${catalog[product].name}"><option value="basic">Basic</option><option value="professional">Professional</option><option value="enterprise">Enterprise</option></select></label>`;
+  }
+  function mountPricing() {
+    const heading = document.querySelector('.hero-copy h1');
+    if (!heading) return;
+    const product = heading.textContent.toLowerCase().includes('neighbour') ? 'neighbourhood' : heading.textContent.toLowerCase().includes('land') ? 'land' : heading.textContent.toLowerCase().includes('house') ? 'house' : null;
+    if (!product || !document.querySelector('#dang-ky')) return;
+    const section = document.createElement('section');
+    section.id = 'goi-dich-vu';
+    section.className = 'pricing-section';
+    section.innerHTML = `<div class="section-heading"><p>Các gói dịch vụ</p><h2>Chọn gói ${catalog[product].name}</h2><p>Giá triển khai một lần và bản quyền tính theo năm. Tổng năm đầu gồm phí triển khai và bản quyền năm đầu.</p></div><div class="plan-grid"></div>`;
+    const grid = section.querySelector('.plan-grid');
+    Object.entries(catalog[product].plans).forEach(([tier, plan]) => {
+      const card = document.createElement('article');
+      card.className = `plan-card plan-${tier}`;
+      card.innerHTML = `<p class="plan-tier">${tier[0].toUpperCase()}${tier.slice(1)}</p><h3>${plan.name.split(' – ')[1]}</h3><div class="plan-price"><span>Triển khai</span><strong>${money(plan.deployment)}</strong><span>Bản quyền / năm</span><strong>${money(plan.license)}</strong><div><span>Tổng năm đầu</span><strong>${money(plan.deployment + plan.license)}</strong></div></div>${plan.scale ? `<p class="plan-scale">${plan.scale}</p>` : ''}<ul>${plan.features.map(feature => `<li>${feature}</li>`).join('')}</ul>${plan.fit ? `<p class="plan-fit">${plan.fit}</p>` : ''}<button class="cart-add plan-add" type="button" data-cart-product="${product}" data-cart-tier="${tier}">Thêm gói vào giỏ</button>`;
+      grid.append(card);
+    });
+    document.querySelector('#dang-ky').before(section);
+    const jump = document.createElement('a');
+    jump.className = 'price-link';
+    jump.href = '#goi-dich-vu';
+    jump.textContent = 'Xem các gói dịch vụ';
+    document.querySelector('.hero-copy')?.append(jump);
   }
 
-  function addButton(id, parent, reference) {
-    const button = document.createElement('button');
-    button.className = 'cart-add';
-    button.type = 'button';
-    button.dataset.cartAdd = id;
-    button.textContent = 'Thêm vào giỏ';
-    if (reference?.parentElement?.classList.contains('product-actions')) {
-      reference.parentElement.append(button);
-    } else if (reference) {
-      const group = document.createElement('div');
-      group.className = 'product-actions';
-      reference.before(group);
-      group.append(reference, button);
-    } else {
-      parent.append(button);
+  function mountBundles() {
+    const products = document.querySelector('#products');
+    if (!products || document.querySelector('#bundles')) return;
+    const section = document.createElement('section');
+    section.id = 'bundles';
+    section.className = 'bundles-section';
+    section.innerHTML = `<div class="section-heading"><p>Gói giải pháp kết hợp</p><h2>DIGIgovt Duo và Complete</h2><p>Chọn cấp gói cho từng sản phẩm để xem ước tính năm đầu và thêm vào giỏ tư vấn.</p></div><div class="bundle-grid"></div><p class="bundle-note">Duo giảm phí trên sản phẩm thứ hai. Complete giảm trên tổng phí triển khai và bản quyền năm đầu.</p>`;
+    const grid = section.querySelector('.bundle-grid');
+    Object.entries(bundleDefs).forEach(([id, bundle]) => {
+      const card = document.createElement('article');
+      card.className = 'bundle-card';
+      card.dataset.bundleId = id;
+      card.innerHTML = `<p class="plan-tier">${id === 'complete' ? 'DIGIgovt Complete' : 'DIGIgovt Duo'}</p><h3>${bundle.name.split(' – ').slice(-1)[0]}</h3><p class="bundle-discount">${id === 'complete' ? 'Giảm 12% phí triển khai · Giảm 10% bản quyền năm đầu' : 'Giảm 8% phí triển khai · Giảm 5% bản quyền sản phẩm thứ hai'}</p><div class="bundle-selects">${bundle.products.map(tierSelect).join('')}</div><div class="bundle-total"><span>Ước tính năm đầu</span><strong data-bundle-total></strong></div><button class="cart-add" type="button" data-cart-bundle="${id}">Thêm bộ giải pháp vào giỏ</button>`;
+      grid.append(card);
+    });
+    products.after(section);
+    const nav = document.querySelector('body > header nav ul');
+    if (nav && !nav.querySelector('a[href="#bundles"]')) {
+      const li = document.createElement('li');
+      li.innerHTML = '<a href="#bundles">Gói kết hợp</a>';
+      nav.append(li);
     }
   }
 
-  const closeButton = dialog.querySelector('.cart-close');
-  const clearButton = dialog.querySelector('.cart-clear');
-  const continueButton = dialog.querySelector('.cart-continue');
-  closeButton.addEventListener('click', () => dialog.close());
+  function save() { try { localStorage.setItem(storageKey, JSON.stringify(items)); } catch { /* Keep the cart available for this page view. */ } }
+  function render() {
+    const list = dialog.querySelector('.cart-items');
+    list.replaceChildren();
+    items.forEach(item => {
+      const row = document.createElement('li');
+      row.className = 'cart-row';
+      const details = document.createElement('div');
+      const title = document.createElement('strong');
+      const breakdown = document.createElement('small');
+      title.textContent = item.name;
+      breakdown.textContent = formatBreakdown(item);
+      details.append(title, breakdown);
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'cart-remove';
+      remove.dataset.cartRemove = item.id;
+      remove.setAttribute('aria-label', `Xóa ${item.name} khỏi giỏ`);
+      remove.textContent = 'Xóa';
+      row.append(details, remove);
+      list.append(row);
+    });
+    const empty = dialog.querySelector('.cart-empty');
+    const grandTotal = dialog.querySelector('.cart-grand-total');
+    const isEmpty = items.length === 0;
+    empty.hidden = !isEmpty;
+    list.hidden = isEmpty;
+    dialog.querySelector('.cart-clear').hidden = isEmpty;
+    dialog.querySelector('.cart-continue').disabled = isEmpty;
+    grandTotal.hidden = isEmpty;
+    if (!isEmpty) grandTotal.textContent = `Tổng ước tính năm đầu: ${money(items.reduce((sum, item) => sum + totals(item).yearOne, 0))}`;
+    document.querySelectorAll('.cart-count').forEach(count => count.textContent = String(items.length));
+    document.querySelectorAll('.bundle-card').forEach(updateBundleTotal);
+  }
+  function selectedBundle(card) {
+    const id = card.dataset.bundleId;
+    const bundle = bundleDefs[id];
+    const tiers = bundle.products.map(product => card.querySelector(`[data-product="${product}"]`).value);
+    return bundleItem(id, tiers);
+  }
+  function updateBundleTotal(card) {
+    const total = card.querySelector('[data-bundle-total]');
+    if (total) total.textContent = money(totals(selectedBundle(card)).yearOne);
+  }
+  function addItem(item, button) {
+    if (!items.some(existing => existing.id === item.id)) items.push(item);
+    save();
+    render();
+    if (button) {
+      const label = button.textContent;
+      button.textContent = 'Đã thêm';
+      window.setTimeout(() => { button.textContent = label; }, 1200);
+    }
+  }
+
+  dialog.querySelector('.cart-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-  clearButton.addEventListener('click', () => { items = []; save(); render(); });
-  continueButton.addEventListener('click', () => {
+  dialog.querySelector('.cart-clear').addEventListener('click', () => { items = []; save(); render(); });
+  dialog.addEventListener('click', event => {
+    const remove = event.target.closest('[data-cart-remove]');
+    if (!remove) return;
+    items = items.filter(item => item.id !== remove.dataset.cartRemove);
+    save();
+    render();
+  });
+  document.addEventListener('change', event => {
+    if (event.target.matches('.bundle-tier')) updateBundleTotal(event.target.closest('.bundle-card'));
+  });
+  document.addEventListener('click', event => {
+    const productButton = event.target.closest('[data-cart-product]');
+    if (productButton) return addItem(productItem(productButton.dataset.cartProduct, productButton.dataset.cartTier), productButton);
+    const bundleButton = event.target.closest('[data-cart-bundle]');
+    if (bundleButton) return addItem(selectedBundle(bundleButton.closest('.bundle-card')), bundleButton);
+    const addButton = event.target.closest('[data-cart-add]');
+    if (addButton) {
+      const [product, tier] = addButton.dataset.cartAdd.split(':');
+      if (catalog[product]?.plans[tier]) addItem(productItem(product, tier), addButton);
+    }
+  });
+
+  dialog.querySelector('.cart-continue').addEventListener('click', () => {
+    if (!items.length) return;
+    const summary = `Các gói quan tâm:\n${items.map(item => `- ${item.name}: ${formatBreakdown(item)}`).join('\n')}\nTổng ước tính năm đầu: ${money(items.reduce((sum, item) => sum + totals(item).yearOne, 0))}`;
     const form = document.querySelector('#contact form, #dang-ky form');
     const field = form?.querySelector('#message, #description, textarea');
-    if (!items.length) return;
-    const summary = `Các giải pháp quan tâm:\n${items.map(id => `- ${catalog[id].name}`).join('\n')}`;
     if (!form || !field) {
-      try { sessionStorage.setItem('digigovt-pending-consultation', summary); } catch { /* Continue to the form even if storage is unavailable. */ }
+      try { sessionStorage.setItem('digigovt-pending-consultation', summary); } catch { /* Continue to the contact form. */ }
       window.location.href = 'index.html#contact';
       return;
     }
     field.value = field.value.trim() ? `${field.value.trim()}\n\n${summary}` : summary;
-    const select = form.querySelector('select');
-    if (items.length === 1 && select && Array.from(select.options).some(option => option.value === catalog[items[0]].value)) {
-      select.value = catalog[items[0]].value;
+    if (items.length === 1 && items[0].type === 'product') {
+      const select = form.querySelector('select');
+      const product = catalog[items[0].components[0].product];
+      if (select && Array.from(select.options).some(option => option.value === product.value)) select.value = product.value;
     }
     dialog.close();
     form.scrollIntoView({ behavior: 'smooth', block: 'center' });
     field.focus({ preventScroll: true });
   });
 
-  document.addEventListener('click', event => {
-    const button = event.target.closest('[data-cart-add]');
-    if (!button) return;
-    const id = button.dataset.cartAdd;
-    if (!catalog[id]) return;
-    if (!items.includes(id)) items.push(id);
-    save();
-    render();
-    button.textContent = 'Đã thêm';
-    window.setTimeout(() => { button.textContent = 'Thêm vào giỏ'; }, 1200);
-  });
-
-  function save() {
-    try { localStorage.setItem(storageKey, JSON.stringify(items)); } catch { /* Cart remains usable for this page view. */ }
-  }
-
-  function render() {
-    const list = dialog.querySelector('.cart-items');
-    const empty = dialog.querySelector('.cart-empty');
-    list.replaceChildren();
-    items.forEach(id => {
-      const row = document.createElement('li');
-      const name = document.createElement('span');
-      const remove = document.createElement('button');
-      name.textContent = catalog[id].name;
-      remove.type = 'button';
-      remove.className = 'cart-remove';
-      remove.dataset.cartRemove = id;
-      remove.setAttribute('aria-label', `Xóa ${catalog[id].name} khỏi giỏ`);
-      remove.textContent = 'Xóa';
-      row.append(name, remove);
-      list.append(row);
-    });
-    empty.hidden = items.length > 0;
-    list.hidden = items.length === 0;
-    clearButton.hidden = items.length === 0;
-    continueButton.disabled = items.length === 0;
-    document.querySelectorAll('.cart-count').forEach(count => count.textContent = String(items.length));
-  }
-
-  dialog.addEventListener('click', event => {
-    const button = event.target.closest('[data-cart-remove]');
-    if (!button) return;
-    items = items.filter(id => id !== button.dataset.cartRemove);
-    save();
-    render();
+  mountPricing();
+  mountBundles();
+  document.querySelectorAll('.product-card').forEach(card => {
+    const heading = card.querySelector('h3')?.textContent.trim().toLowerCase() || '';
+    const product = heading.includes('neighbour') ? 'neighbourhood' : heading.includes('land') ? 'land' : heading.includes('house') ? 'house' : null;
+    const action = card.querySelector('.product-content > a');
+    if (product && action) {
+      const button = document.createElement('button');
+      button.className = 'cart-add'; button.type = 'button'; button.dataset.cartProduct = product; button.dataset.cartTier = 'basic'; button.textContent = 'Thêm gói Basic';
+      const group = document.createElement('div'); group.className = 'product-actions'; action.before(group); group.append(action, button);
+    }
   });
   render();
   try {
     const pending = sessionStorage.getItem('digigovt-pending-consultation');
-    const form = document.querySelector('#contact form');
-    const field = form?.querySelector('#message, textarea');
-    if (pending && field) {
-      field.value = field.value.trim() ? `${field.value.trim()}\n\n${pending}` : pending;
-      sessionStorage.removeItem('digigovt-pending-consultation');
-    }
-  } catch { /* The form remains available without cross-page prefilling. */ }
+    const field = document.querySelector('#contact form #message');
+    if (pending && field) { field.value = field.value.trim() ? `${field.value.trim()}\n\n${pending}` : pending; sessionStorage.removeItem('digigovt-pending-consultation'); }
+  } catch { /* Form remains usable without cross-page prefilling. */ }
 })();
