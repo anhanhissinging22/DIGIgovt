@@ -130,11 +130,12 @@
     section.className = 'bundles-section';
     section.innerHTML = `<div class="section-heading"><p>Gói giải pháp kết hợp</p><h2>DIGIgovt Duo và Complete</h2><p>Mỗi gói áp dụng cùng một hạng Basic, Professional hoặc Enterprise cho tất cả sản phẩm đi kèm.</p></div><div class="bundle-grid"></div><p class="bundle-note">Duo giảm phí trên sản phẩm thứ hai. Complete giảm trên tổng phí triển khai và bản quyền năm đầu.</p>`;
     const grid = section.querySelector('.bundle-grid');
+    const productImages = { neighbourhood: 'DIGIneighbourhood.png', land: 'DIGIland.png', house: 'DIGIhouse.png' };
     Object.entries(bundleDefs).forEach(([id, bundle]) => {
       const card = document.createElement('article');
-      card.className = 'bundle-card';
+      card.className = `bundle-card${id === 'complete' ? ' bundle-complete' : ''}`;
       card.dataset.bundleId = id;
-      card.innerHTML = `<p class="plan-tier">Gói kết hợp</p><h3>${bundle.name}</h3><p class="bundle-discount">${id === 'complete' ? 'Giảm 12% phí triển khai · Giảm 10% bản quyền năm đầu' : 'Giảm 8% phí triển khai · Giảm 5% bản quyền hằng năm của sản phẩm thứ hai'}</p><div class="bundle-selects">${tierSelect()}</div><div class="bundle-products-included"><span>Sản phẩm trong gói</span><ul>${bundle.products.map(product => `<li>${catalog[product].name}</li>`).join('')}</ul></div><div class="bundle-total"><span>Ước tính năm đầu</span><strong data-bundle-total></strong></div><button class="cart-add" type="button" data-cart-bundle="${id}">Thêm bộ giải pháp vào giỏ</button>`;
+      card.innerHTML = `<div class="bundle-visual" style="--bundle-products:${bundle.products.length}">${bundle.products.map(product => `<img src="${productImages[product]}" alt="" loading="lazy">`).join('')}</div><p class="plan-tier">${id === 'complete' ? 'Hệ sinh thái đầy đủ' : 'Gói kết hợp'}</p><h3>${bundle.name}</h3><p class="bundle-discount">${id === 'complete' ? 'Giảm 12% phí triển khai · Giảm 10% bản quyền năm đầu' : 'Giảm 8% phí triển khai · Giảm 5% bản quyền hằng năm của sản phẩm thứ hai'}</p><div class="bundle-selects">${tierSelect()}</div><div class="bundle-products-included"><span>Sản phẩm trong gói</span><ul>${bundle.products.map(product => `<li>${catalog[product].name}</li>`).join('')}</ul></div><div class="bundle-total"><span>Ước tính năm đầu</span><strong data-bundle-total></strong></div><button class="cart-add" type="button" data-cart-bundle="${id}">Thêm bộ giải pháp vào giỏ</button>`;
       grid.append(card);
     });
     products.querySelector('.product-list')?.after(section);
