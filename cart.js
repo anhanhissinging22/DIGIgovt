@@ -44,7 +44,7 @@
     if (!saved.components.every(part => catalog[part.product]?.plans[part.tier])) return null;
     return saved;
   }
-  function money(value) { return `${new Intl.NumberFormat('vi-VN').format(Math.round(value))} đồng`; }
+  function money(value, unit = 'đồng') { return `${new Intl.NumberFormat('vi-VN').format(Math.round(value))} ${unit}`; }
   function component(product, tier) { return { product, tier }; }
   function productItem(product, tier) {
     const plan = catalog[product].plans[tier];
@@ -153,7 +153,7 @@
       const rows = plans.map(([tier, plan]) => `<li class="price-tier-${tier}"><span>${tier[0].toUpperCase()}${tier.slice(1)}</span><strong>${money(plan.deployment + plan.license)}</strong></li>`).join('');
       const prices = document.createElement('div');
       prices.className = 'product-price-summary';
-      prices.innerHTML = `<div class="product-price-lead"><span>Gói từ</span><strong>${money(startingPrice)}</strong><small>cho năm đầu</small></div><p class="product-price-caption">Tổng năm đầu theo hạng gói</p><ul>${rows}</ul><a href="${product === 'neighbourhood' ? 'digineighbourhood.html' : product === 'land' ? 'digiland.html' : 'digihouse.html'}#goi-dich-vu">Xem bảng giá chi tiết</a>`;
+      prices.innerHTML = `<div class="product-price-lead"><span>Chỉ từ</span><strong>${money(startingPrice, 'VNĐ')}</strong><small>cho năm đầu</small></div><ul>${rows}</ul><a href="${product === 'neighbourhood' ? 'digineighbourhood.html' : product === 'land' ? 'digiland.html' : 'digihouse.html'}#goi-dich-vu">Xem bảng giá chi tiết</a>`;
       const action = card.querySelector('.product-content > a');
       action?.before(prices);
     });
