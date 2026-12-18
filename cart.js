@@ -124,7 +124,7 @@
 
   function mountBundles() {
     const products = document.querySelector('#products');
-    if (!products || document.querySelector('#bundles')) return;
+    if (!products || !document.body.classList.contains('products-page') || document.querySelector('#bundles')) return;
     const section = document.createElement('section');
     section.id = 'bundles';
     section.className = 'bundles-section';
