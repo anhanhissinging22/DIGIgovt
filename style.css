@@ -436,6 +436,10 @@ main > .section.policies a { font-weight: 500; }
 .bundle-selects { display: grid; gap: 10px; }
 .bundle-selects label { display: grid; gap: 5px; color: var(--ink-soft); font-size: .88rem; }
 .bundle-selects select { width: 100%; min-height: 42px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: #fff; font: inherit; font-size: .9rem; }
+.bundle-products-included { margin-top: 12px; color: var(--ink-soft); font-size: .88rem; }
+.bundle-products-included > span { font-weight: 500; }
+.bundle-products-included ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.bundle-products-included li { padding: 4px 9px; border-radius: 999px; color: var(--primary-dark); background: var(--raised); font-size: .8rem; }
 .bundle-total { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 16px 0; padding: 12px; border-radius: 8px; background: var(--raised); }
 .bundle-total span { color: var(--ink-soft); font-size: .9rem; }
 .bundle-total strong { color: var(--primary-dark); font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
