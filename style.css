@@ -21,7 +21,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 body {
   margin: 0;
   color: var(--ink);
-  background: #e7f2ef;
+  background: var(--surface);
   font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
   font-size: 16px;
   line-height: 1.65;
@@ -44,7 +44,7 @@ body > header {
   gap: 20px;
   padding: 12px max(24px, calc((100vw - var(--container)) / 2));
   border-bottom: 1px solid var(--line);
-  background: var(--surface);
+  background: #e7f2ef;
 }
 .logo { flex: 0 0 auto; }
 .logo a { color: var(--ink); text-decoration: none; }
