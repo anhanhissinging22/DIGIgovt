@@ -537,3 +537,78 @@ main > .section.policies a { font-weight: 500; }
   .price-link { margin: 8px 0 0; }
   .bundle-card h3 { min-height: 0; }
 }
+
+/* Quiet, consistent interaction feedback across every page. */
+.product-card, .plan-card, .bundle-card, .feature-group, .features article,
+.solution-list article, .advantage-list article, .process-step-content,
+.document-page .related-articles article {
+  transition: border-color 160ms var(--ease), background-color 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+.product-card:hover, .product-card:focus-within,
+.plan-card:hover, .plan-card:focus-within,
+.bundle-card:hover, .bundle-card:focus-within,
+.feature-group:hover, .feature-group:focus-within,
+.features article:hover, .features article:focus-within,
+.solution-list article:hover, .solution-list article:focus-within,
+.advantage-list article:hover, .advantage-list article:focus-within,
+.document-page .related-articles article:hover, .document-page .related-articles article:focus-within {
+  transform: none;
+  border-color: #b8c7c2;
+  background-color: #fff;
+  box-shadow: 0 8px 22px rgb(31 27 22 / 6%);
+}
+.implementation-process li:hover .process-step-content {
+  transform: none;
+  border-color: #b8c7c2;
+  box-shadow: 0 8px 22px rgb(31 27 22 / 6%);
+}
+body > header nav a, footer li a, .district-article-page .toc a, .price-link,
+.product-price-summary > a {
+  transition: color 160ms var(--ease), background-color 160ms var(--ease), text-decoration-color 160ms var(--ease);
+}
+body > header nav a:hover, body > header nav a[aria-current="page"] {
+  color: var(--primary-dark);
+  background: var(--raised);
+  text-decoration: none;
+}
+footer li a:hover, .district-article-page .toc a:hover, .price-link:hover,
+.product-price-summary > a:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+}
+.header-actions a:hover, .hero-content > a:hover, .product-content > a:hover,
+.contact-content > a:hover, .primary-link:hover, .contact-form button:hover,
+.order-form button:hover, .district-article-page .cta-link:hover, .cart-continue:hover {
+  border-color: var(--primary-dark);
+  color: #fff;
+  background: var(--primary-dark);
+  text-decoration: none;
+}
+.hero-content > a + a:hover {
+  border-color: var(--line);
+  color: var(--primary-dark);
+  background: var(--raised);
+}
+.cart-trigger:hover, .cart-add:hover, .cart-clear:hover, .cart-remove:hover,
+.cart-close:hover {
+  border-color: #b8c7c2;
+  color: var(--primary-dark);
+  background: var(--raised);
+}
+.price-link:hover { color: var(--primary-dark); }
+input:not([type="checkbox"]):hover, textarea:hover, select:hover {
+  border-color: #b8c7c2;
+}
+input:not([type="checkbox"]), textarea, select, .contact-form button, .order-form button,
+.header-actions a, .hero-content > a, .product-content > a, .contact-content > a,
+.primary-link, .cart-trigger, .cart-add, .cart-close, .cart-clear, .cart-continue, .cart-remove {
+  transition: color 160ms var(--ease), background-color 160ms var(--ease), border-color 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .product-card:hover, .plan-card:hover, .bundle-card:hover, .feature-group:hover,
+  .features article:hover, .solution-list article:hover, .advantage-list article:hover,
+  .document-page .related-articles article:hover, .implementation-process li:hover .process-step-content {
+    transform: none;
+  }
+}
