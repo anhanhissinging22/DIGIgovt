@@ -72,11 +72,6 @@
     });
     return { deployment, license, yearOne: deployment + license };
   }
-  function formatBreakdown(item) {
-    const total = totals(item);
-    return `Triển khai ${money(total.deployment)} · Bản quyền năm đầu ${money(total.license)} · Tổng năm đầu ${money(total.yearOne)}`;
-  }
-
   const dialog = document.createElement('dialog');
   dialog.className = 'cart-dialog';
   dialog.setAttribute('aria-labelledby', 'cart-title');
@@ -170,31 +165,5 @@
     }
   });
 
-  dialog.querySelector('.cart-continue').addEventListener('click', () => {
-    if (!items.length) return;
-    const summary = `Các gói quan tâm:\n${items.map(item => `- ${item.name}: ${formatBreakdown(item)}`).join('\n')}\nTổng ước tính năm đầu: ${money(items.reduce((sum, item) => sum + totals(item).yearOne, 0))}`;
-    const form = document.querySelector('#contact form, #dang-ky form');
-    const field = form?.querySelector('#message, #description, textarea');
-    if (!form || !field) {
-      try { sessionStorage.setItem('digigovt-pending-consultation', summary); } catch { /* Continue to the contact form. */ }
-      window.location.href = 'index.html#contact';
-      return;
-    }
-    field.value = field.value.trim() ? `${field.value.trim()}\n\n${summary}` : summary;
-    if (items.length === 1 && items[0].type === 'product') {
-      const select = form.querySelector('select');
-      const product = catalog[items[0].components[0].product];
-      if (select && Array.from(select.options).some(option => option.value === product.value)) select.value = product.value;
-    }
-    dialog.close();
-    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    field.focus({ preventScroll: true });
-  });
-
   render();
-  try {
-    const pending = sessionStorage.getItem('digigovt-pending-consultation');
-    const field = document.querySelector('#contact form #message');
-    if (pending && field) { field.value = field.value.trim() ? `${field.value.trim()}\n\n${pending}` : pending; sessionStorage.removeItem('digigovt-pending-consultation'); }
-  } catch { /* Form remains usable without cross-page prefilling. */ }
 })();
