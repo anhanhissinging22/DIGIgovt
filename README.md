@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong>DIGIgovt</strong><br>
-  Digital Solutions for Government
+  Digital  for Government
 </p>
 
 ---
