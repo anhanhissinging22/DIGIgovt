@@ -629,6 +629,35 @@ input:not([type="checkbox"]), textarea, select, .contact-form button, .order-for
 .resource-card-content > p:not(.resource-category) { margin-bottom: 16px; color: var(--ink-soft); font-size: .94rem; }
 .resource-contact-cta { background: var(--canvas); }
 .resource-contact-cta > p { max-width: 60ch; margin: -8px 0 22px; color: var(--ink-soft); }
+
+/* Keep eyebrow labels consistent across page types. */
+.eyebrow,
+.process-eyebrow,
+.section-heading > p:first-child,
+.brand-section-heading > p:first-child,
+.contact-content > p:first-child,
+.resource-list-heading > div > p:first-child {
+  margin-bottom: 12px;
+  color: var(--primary-dark);
+  font-size: .9rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-transform: none;
+}
+.eyebrow::before,
+.process-eyebrow::before,
+.section-heading > p:first-child::before,
+.brand-section-heading > p:first-child::before,
+.contact-content > p:first-child::before,
+.resource-list-heading > div > p:first-child::before {
+  display: inline-block;
+  width: 20px;
+  height: 2px;
+  margin: 0 10px 4px 0;
+  background: var(--accent);
+  content: "";
+}
 @media (max-width: 980px) {
   .brand-value-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
