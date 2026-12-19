@@ -140,13 +140,13 @@
       card.className = `bundle-card${id === 'complete' ? ' bundle-complete' : ''}`;
       card.dataset.bundleId = id;
       const tiers = ['basic', 'professional', 'enterprise'];
-      const priceRows = tiers.map((tier, index) => `<li class="price-tier-${tier}${index === 0 ? ' is-selected' : ''}"><label class="bundle-price-row"><input class="bundle-tier" type="radio" name="bundle-tier-${id}" value="${tier}"${index === 0 ? ' checked' : ''}><span>${tier[0].toUpperCase()}${tier.slice(1)}</span><strong>${money(bundlePrice(id, tier))}</strong></label></li>`).join('');
+      const priceRows = tiers.map((tier, index) => `<li class="price-tier-${tier}${index === 0 ? ' is-selected' : ''}"><span>${tier[0].toUpperCase()}${tier.slice(1)}</span><strong>${money(bundlePrice(id, tier))}</strong></li>`).join('');
       const productNames = bundle.products.map(product => `<strong>${catalog[product].name}</strong>`);
       const composition = productNames.length > 2 ? `${productNames.slice(0, -1).join(', ')} và ${productNames[productNames.length - 1]}` : productNames.join(' và ');
       const discounts = id === 'complete'
         ? '<div><span>Giảm phí triển khai</span><strong>12%</strong></div><div><span>Giảm bản quyền năm đầu</span><strong>10%</strong></div>'
         : '<div><span>Giảm phí triển khai</span><strong>8%</strong></div><div><span>Giảm bản quyền sản phẩm thứ hai</span><strong>5%</strong></div>';
-      card.innerHTML = `<div class="bundle-visual"><img src="${bundleImages[id]}" alt="${bundle.name}" loading="lazy"></div><p class="plan-tier">${id === 'complete' ? 'Hệ sinh thái đầy đủ' : 'Gói kết hợp'}</p><h3>${bundle.name}</h3><p class="bundle-composition">Gồm ${composition}</p><div class="bundle-discount">${discounts}</div><div class="product-price-summary bundle-price-summary"><div class="product-price-lead"><span>Chỉ từ</span><strong>${money(bundlePrice(id, 'basic'), 'VNĐ')}</strong><small>cho năm đầu</small></div><ul class="bundle-tier-picker" role="radiogroup" aria-label="Chọn hạng áp dụng cho tất cả sản phẩm">${priceRows}</ul></div><button class="cart-add" type="button" data-cart-bundle="${id}">Thêm vào giỏ hàng</button>`;
+      card.innerHTML = `<div class="bundle-visual"><img src="${bundleImages[id]}" alt="${bundle.name}" loading="lazy"></div><p class="plan-tier">${id === 'complete' ? 'Hệ sinh thái đầy đủ' : 'Gói kết hợp'}</p><h3>${bundle.name}</h3><p class="bundle-composition">Gồm ${composition}</p><div class="bundle-discount">${discounts}</div><div class="product-price-summary bundle-price-summary"><div class="product-price-lead"><span>Chỉ từ</span><strong>${money(bundlePrice(id, 'basic'), 'VNĐ')}</strong><small>cho năm đầu</small></div><ul class="bundle-tier-picker">${priceRows}</ul></div><button class="cart-add" type="button" data-cart-bundle="${id}">Thêm vào giỏ hàng</button>`;
       grid.append(card);
     });
     products.querySelector('.product-list')?.after(section);
@@ -212,17 +212,11 @@
     grandTotal.hidden = isEmpty;
     if (!isEmpty) grandTotal.textContent = `Tổng ước tính năm đầu: ${money(items.reduce((sum, item) => sum + totals(item).yearOne, 0))}`;
     document.querySelectorAll('.cart-count').forEach(count => count.textContent = String(items.length));
-    document.querySelectorAll('.bundle-card').forEach(updateBundleSelection);
   }
   function selectedBundle(card) {
     const id = card.dataset.bundleId;
     const bundle = bundleDefs[id];
-    const tier = card.querySelector('.bundle-tier:checked').value;
-    const tiers = bundle.products.map(() => tier);
-    return bundleItem(id, tiers);
-  }
-  function updateBundleSelection(card) {
-    card.querySelectorAll('.bundle-tier-picker > li').forEach(row => row.classList.toggle('is-selected', row.querySelector('.bundle-tier').checked));
+    return bundleItem(id, bundle.products.map(() => 'basic'));
   }
   function addItem(item, button) {
     if (!items.some(existing => existing.id === item.id)) items.push(item);
@@ -244,9 +238,6 @@
     items = items.filter(item => item.id !== remove.dataset.cartRemove);
     save();
     render();
-  });
-  document.addEventListener('change', event => {
-    if (event.target.matches('.bundle-tier')) updateBundleSelection(event.target.closest('.bundle-card'));
   });
   document.addEventListener('click', event => {
     const productButton = event.target.closest('[data-cart-product]');
