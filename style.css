@@ -632,7 +632,13 @@ input:not([type="checkbox"]), textarea, select, .contact-form button, .order-for
 
 /* Keep eyebrow labels consistent across page types. */
 .eyebrow,
+.hero-copy .eyebrow,
+.brand-hero-copy .eyebrow,
+.document-page .article-header .eyebrow,
+.district-article-hero .eyebrow,
+.resource-hero .eyebrow,
 .process-eyebrow,
+.hero-content > p:first-child,
 .section-heading > p:first-child,
 .brand-section-heading > p:first-child,
 .contact-content > p:first-child,
@@ -646,7 +652,13 @@ input:not([type="checkbox"]), textarea, select, .contact-form button, .order-for
   text-transform: none;
 }
 .eyebrow::before,
+.hero-copy .eyebrow::before,
+.brand-hero-copy .eyebrow::before,
+.document-page .article-header .eyebrow::before,
+.district-article-hero .eyebrow::before,
+.resource-hero .eyebrow::before,
 .process-eyebrow::before,
+.hero-content > p:first-child::before,
 .section-heading > p:first-child::before,
 .brand-section-heading > p:first-child::before,
 .contact-content > p:first-child::before,
