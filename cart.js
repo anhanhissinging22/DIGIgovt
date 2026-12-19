@@ -95,8 +95,9 @@
     dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
   }
 
-  function tierSelect() {
-    return `<label>Hạng gói áp dụng cho tất cả sản phẩm<select class="bundle-tier" aria-label="Chọn hạng gói cho toàn bộ sản phẩm"><option value="basic">Basic</option><option value="professional">Professional</option><option value="enterprise">Enterprise</option></select></label>`;
+  function bundlePrice(id, tier) {
+    const bundle = bundleDefs[id];
+    return totals(bundleItem(id, bundle.products.map(() => tier))).yearOne;
   }
   function mountPricing() {
     const heading = document.querySelector('.hero-copy h1');
@@ -132,12 +133,14 @@
     section.className = 'bundles-section';
     section.innerHTML = `<div class="section-heading"><p>Gói giải pháp kết hợp</p><h2>DIGIgovt Duo và Complete</h2><p>Mỗi gói áp dụng cùng một hạng Basic, Professional hoặc Enterprise cho tất cả sản phẩm đi kèm.</p></div><div class="bundle-grid"></div><p class="bundle-note">Duo giảm phí trên sản phẩm thứ hai. Complete giảm trên tổng phí triển khai và bản quyền năm đầu.</p>`;
     const grid = section.querySelector('.bundle-grid');
-    const productImages = { neighbourhood: 'DIGIneighbourhood.png', land: 'DIGIland.png', house: 'DIGIhouse.png' };
+    const bundleImages = { duo01: 'DIGIneighbourhood.png', duo02: 'DIGIland.png', duo03: 'DIGIneighbourhood.png', complete: 'DIGIhouse.png' };
     Object.entries(bundleDefs).forEach(([id, bundle]) => {
       const card = document.createElement('article');
       card.className = `bundle-card${id === 'complete' ? ' bundle-complete' : ''}`;
       card.dataset.bundleId = id;
-      card.innerHTML = `<div class="bundle-visual" style="--bundle-products:${bundle.products.length}">${bundle.products.map(product => `<img src="${productImages[product]}" alt="" loading="lazy">`).join('')}</div><p class="plan-tier">${id === 'complete' ? 'Hệ sinh thái đầy đủ' : 'Gói kết hợp'}</p><h3>${bundle.name}</h3><p class="bundle-discount">${id === 'complete' ? 'Giảm 12% phí triển khai · Giảm 10% bản quyền năm đầu' : 'Giảm 8% phí triển khai · Giảm 5% bản quyền hằng năm của sản phẩm thứ hai'}</p><div class="bundle-selects">${tierSelect()}</div><div class="bundle-products-included"><span>Sản phẩm trong gói</span><ul>${bundle.products.map(product => `<li>${catalog[product].name}</li>`).join('')}</ul></div><div class="bundle-total"><span>Ước tính năm đầu</span><strong data-bundle-total></strong></div><button class="cart-add" type="button" data-cart-bundle="${id}">Thêm bộ giải pháp vào giỏ</button>`;
+      const tiers = ['basic', 'professional', 'enterprise'];
+      const priceRows = tiers.map((tier, index) => `<label class="bundle-price-row${index === 0 ? ' is-selected' : ''}"><input class="bundle-tier" type="radio" name="bundle-tier-${id}" value="${tier}"${index === 0 ? ' checked' : ''}><span>${tier[0].toUpperCase()}${tier.slice(1)}</span><strong>${money(bundlePrice(id, tier))}</strong></label>`).join('');
+      card.innerHTML = `<div class="bundle-visual"><img src="${bundleImages[id]}" alt="${bundle.name}" loading="lazy"></div><p class="plan-tier">${id === 'complete' ? 'Hệ sinh thái đầy đủ' : 'Gói kết hợp'}</p><h3>${bundle.name}</h3><p class="bundle-discount">${id === 'complete' ? 'Giảm 12% phí triển khai · Giảm 10% bản quyền năm đầu' : 'Giảm 8% phí triển khai · Giảm 5% bản quyền hằng năm của sản phẩm thứ hai'}</p><div class="bundle-price-summary"><div class="bundle-price-lead"><span>Tổng năm đầu</span><strong data-bundle-total>${money(bundlePrice(id, 'basic'))}</strong><small>theo hạng đang chọn</small></div><fieldset class="bundle-tier-picker"><legend>Hạng áp dụng cho tất cả sản phẩm</legend>${priceRows}</fieldset></div><div class="bundle-products-included"><span>Sản phẩm trong gói</span><ul>${bundle.products.map(product => `<li>${catalog[product].name}</li>`).join('')}</ul></div><button class="cart-add" type="button" data-cart-bundle="${id}">Thêm bộ giải pháp vào giỏ</button>`;
       grid.append(card);
     });
     products.querySelector('.product-list')?.after(section);
@@ -196,13 +199,14 @@
   function selectedBundle(card) {
     const id = card.dataset.bundleId;
     const bundle = bundleDefs[id];
-    const tier = card.querySelector('.bundle-tier').value;
+    const tier = card.querySelector('.bundle-tier:checked').value;
     const tiers = bundle.products.map(() => tier);
     return bundleItem(id, tiers);
   }
   function updateBundleTotal(card) {
     const total = card.querySelector('[data-bundle-total]');
     if (total) total.textContent = money(totals(selectedBundle(card)).yearOne);
+    card.querySelectorAll('.bundle-price-row').forEach(row => row.classList.toggle('is-selected', row.querySelector('.bundle-tier').checked));
   }
   function addItem(item, button) {
     if (!items.some(existing => existing.id === item.id)) items.push(item);
