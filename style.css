@@ -474,7 +474,7 @@ main > .section.policies a { font-weight: 500; }
 .bundle-products-included { margin-top: 12px; color: var(--ink-soft); font-size: .88rem; }
 .bundle-products-included > span { font-weight: 500; }
 .bundle-products-included ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
-.bundle-products-included li { padding: 4px 9px; border-radius: 999px; color: var(--primary-dark); background: var(--raised); font-size: .8rem; }
+.bundle-products-included li { padding： 4px 9px; border-radius： 999px; color： var(--primary-dark); background： var(--raised); font-size： .8rem; }
 .bundle-card > .cart-add { width: 100%; margin-top: auto; }
 .bundle-note { max-width: 75ch; margin: 16px auto 0; color: var(--muted); font-size: .86rem; text-align: center; }
 .cart-row { align-items: flex-start !important; }
