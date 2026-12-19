@@ -224,6 +224,7 @@ main > .section { margin: 0; padding-top: 64px; padding-bottom: 64px; border: 0;
 main > .section:nth-of-type(even) { background: var(--canvas); }
 body.product-detail-page main > section:nth-of-type(odd) { background: var(--canvas); }
 body.product-detail-page main > section:nth-of-type(even) { background: var(--surface); }
+body.product-detail-page main > section { border-bottom: 0; }
 .implementation-process { background: var(--canvas) !important; }
 .process-heading { max-width: 760px; margin: 0 auto 32px; text-align: center; }
 .process-eyebrow { margin-bottom: 10px; color: var(--primary-dark); font-size: .84rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
@@ -441,6 +442,7 @@ main > .section.policies a { font-weight: 500; }
 .bundles-section { margin-top: 64px; padding-top: 56px; border-top: 1px solid var(--line); background: transparent; }
 body.products-page main > #products { background: var(--canvas); }
 body.products-page main > #bundles { background: var(--surface); }
+body.products-page main > section { border: 0; }
 .plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 16px; }
 .plan-card, .bundle-card { display: flex; min-width: 0; flex-direction: column; padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .bundle-card { overflow: hidden; }
