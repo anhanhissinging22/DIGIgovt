@@ -26,10 +26,10 @@
     },
   };
   const bundleDefs = {
-    duo01: { name: 'Duo 01 – Quản trị địa bàn', products: ['neighbourhood', 'house'], installDiscountSecond: .08, licenseDiscountSecond: .05 },
-    duo02: { name: 'Duo 02 – Quản lý đất đai và nhà ở', products: ['land', 'house'], installDiscountSecond: .08, licenseDiscountSecond: .05 },
-    duo03: { name: 'Duo 03 – Quản trị chính quyền cơ sở', products: ['neighbourhood', 'land'], installDiscountSecond: .08, licenseDiscountSecond: .05 },
-    complete: { name: 'DIGIgovt Complete', products: ['neighbourhood', 'land', 'house'], installDiscountAll: .12, licenseDiscountAll: .10 },
+    duo01: { name: 'DIGI Duo 01 – Quản trị địa bàn', products: ['neighbourhood', 'house'], installDiscountSecond: .08, licenseDiscountSecond: .05 },
+    duo02: { name: 'DIGI Duo 02 – Quản lý đất đai và nhà ở', products: ['land', 'house'], installDiscountSecond: .08, licenseDiscountSecond: .05 },
+    duo03: { name: 'DIGI Duo 03 – Quản trị chính quyền cơ sở', products: ['neighbourhood', 'land'], installDiscountSecond: .08, licenseDiscountSecond: .05 },
+    complete: { name: 'DIGI Complete – Quản trị toàn diện', products: ['neighbourhood', 'land', 'house'], installDiscountAll: .12, licenseDiscountAll: .10 },
   };
   const storageKey = 'digigovt-consultation-cart';
   let items = [];
@@ -142,7 +142,10 @@
       const priceRows = tiers.map((tier, index) => `<li class="price-tier-${tier}${index === 0 ? ' is-selected' : ''}"><label class="bundle-price-row"><input class="bundle-tier" type="radio" name="bundle-tier-${id}" value="${tier}"${index === 0 ? ' checked' : ''}><span>${tier[0].toUpperCase()}${tier.slice(1)}</span><strong>${money(bundlePrice(id, tier))}</strong></label></li>`).join('');
       const productNames = bundle.products.map(product => `<strong>${catalog[product].name}</strong>`);
       const composition = productNames.length > 2 ? `${productNames.slice(0, -1).join(', ')} và ${productNames[productNames.length - 1]}` : productNames.join(' và ');
-      card.innerHTML = `<div class="bundle-visual"><img src="${bundleImages[id]}" alt="${bundle.name}" loading="lazy"></div><p class="plan-tier">${id === 'complete' ? 'Hệ sinh thái đầy đủ' : 'Gói kết hợp'}</p><h3>${bundle.name}</h3><p class="bundle-composition">Gồm ${composition}</p><p class="bundle-discount">${id === 'complete' ? 'Giảm 12% phí triển khai · Giảm 10% bản quyền năm đầu' : 'Giảm 8% phí triển khai · Giảm 5% bản quyền hằng năm của sản phẩm thứ hai'}</p><div class="product-price-summary bundle-price-summary"><div class="product-price-lead"><span>Chỉ từ</span><strong>${money(bundlePrice(id, 'basic'), 'VNĐ')}</strong><small>cho năm đầu</small></div><ul class="bundle-tier-picker" role="radiogroup" aria-label="Chọn hạng áp dụng cho tất cả sản phẩm">${priceRows}</ul></div><button class="cart-add" type="button" data-cart-bundle="${id}">Thêm vào giỏ hàng</button>`;
+      const discounts = id === 'complete'
+        ? '<div><span>Giảm phí triển khai</span><strong>12%</strong></div><div><span>Giảm bản quyền năm đầu</span><strong>10%</strong></div>'
+        : '<div><span>Giảm phí triển khai</span><strong>8%</strong></div><div><span>Giảm bản quyền sản phẩm thứ hai</span><strong>5%</strong></div>';
+      card.innerHTML = `<div class="bundle-visual"><img src="${bundleImages[id]}" alt="${bundle.name}" loading="lazy"></div><p class="plan-tier">${id === 'complete' ? 'Hệ sinh thái đầy đủ' : 'Gói kết hợp'}</p><h3>${bundle.name}</h3><p class="bundle-composition">Gồm ${composition}</p><div class="bundle-discount">${discounts}</div><div class="product-price-summary bundle-price-summary"><div class="product-price-lead"><span>Chỉ từ</span><strong>${money(bundlePrice(id, 'basic'), 'VNĐ')}</strong><small>cho năm đầu</small></div><ul class="bundle-tier-picker" role="radiogroup" aria-label="Chọn hạng áp dụng cho tất cả sản phẩm">${priceRows}</ul></div><button class="cart-add" type="button" data-cart-bundle="${id}">Thêm vào giỏ hàng</button>`;
       grid.append(card);
     });
     products.querySelector('.product-list')?.after(section);
