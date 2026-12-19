@@ -249,7 +249,7 @@ main > .section:nth-of-type(even) { background: var(--canvas); }
 .feature-panel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 16px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 .feature-group { min-width: 0; padding: 22px; border: 1px solid var(--line); border-top: 3px solid var(--primary); border-radius: 12px; background: var(--surface); }
 .section .feature-group h3 { margin: 0 0 16px; color: var(--primary-dark); font-size: 1.02rem; font-weight: 600; line-height: 1.4; }
-.feature-group ul { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+.section .feature-group ul { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
 .section .feature-group li { display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: start; gap: 8px; min-width: 0; margin: 0; padding: 0; color: var(--ink-soft); font-size: .92rem; }
 .feature-group li::before { position: static; display: grid; width: 20px; height: 20px; place-items: center; border-radius: 50%; color: var(--primary-dark); background: #e7f2ef; content: "✓"; font-size: .72rem; font-weight: 700; line-height: 1; }
 .section > h2, .order-intro h2 { margin-bottom: 12px; font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
