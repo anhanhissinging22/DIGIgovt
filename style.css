@@ -540,9 +540,9 @@ footer li a:hover, .district-article-page .toc a:hover, .price-link:hover,
 .header-actions a:hover, .hero-content > a:hover, .product-content > a:hover,
 .contact-content > a:hover, .primary-link:hover, .contact-form button:hover,
 .order-form button:hover, .district-article-page .cta-link:hover, .cart-continue:hover {
-  border-color: var(--primary-dark);
+  border-color: var(--primary);
   color: #fff;
-  background: var(--primary-dark);
+  background: var(--primary);
   text-decoration: none;
 }
 .hero-content > a + a:hover {
