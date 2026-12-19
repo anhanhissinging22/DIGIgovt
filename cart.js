@@ -194,7 +194,7 @@
     grandTotal.hidden = isEmpty;
     if (!isEmpty) grandTotal.textContent = `Tổng ước tính năm đầu: ${money(items.reduce((sum, item) => sum + totals(item).yearOne, 0))}`;
     document.querySelectorAll('.cart-count').forEach(count => count.textContent = String(items.length));
-    document.querySelectorAll('.bundle-card').forEach(updateBundleTotal);
+    document.querySelectorAll('.bundle-card').forEach(updateBundleSelection);
   }
   function selectedBundle(card) {
     const id = card.dataset.bundleId;
@@ -203,7 +203,7 @@
     const tiers = bundle.products.map(() => tier);
     return bundleItem(id, tiers);
   }
-  function updateBundleTotal(card) {
+  function updateBundleSelection(card) {
     card.querySelectorAll('.bundle-tier-picker > li').forEach(row => row.classList.toggle('is-selected', row.querySelector('.bundle-tier').checked));
   }
   function addItem(item, button) {
@@ -228,7 +228,7 @@
     render();
   });
   document.addEventListener('change', event => {
-    if (event.target.matches('.bundle-tier')) updateBundleTotal(event.target.closest('.bundle-card'));
+    if (event.target.matches('.bundle-tier')) updateBundleSelection(event.target.closest('.bundle-card'));
   });
   document.addEventListener('click', event => {
     const productButton = event.target.closest('[data-cart-product]');
