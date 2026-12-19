@@ -42,6 +42,7 @@
     if (typeof saved === 'string' && catalog[saved]) return productItem(saved, 'basic');
     if (!saved || typeof saved !== 'object' || !Array.isArray(saved.components)) return null;
     if (!saved.components.every(part => catalog[part.product]?.plans[part.tier])) return null;
+    if (bundleDefs[saved.bundleId]) return { ...saved, name: bundleDefs[saved.bundleId].name };
     return saved;
   }
   function money(value, unit = 'đồng') { return `${new Intl.NumberFormat('vi-VN').format(Math.round(value))} ${unit}`; }
@@ -131,7 +132,7 @@
     const section = document.createElement('section');
     section.id = 'bundles';
     section.className = 'bundles-section';
-    section.innerHTML = `<div class="section-heading"><p>Gói giải pháp kết hợp</p><h2>DIGIgovt Duo và Complete</h2><p>Mỗi gói áp dụng cùng một hạng Basic, Professional hoặc Enterprise cho tất cả sản phẩm đi kèm.</p></div><div class="bundle-grid"></div><p class="bundle-note">Duo giảm phí trên sản phẩm thứ hai. Complete giảm trên tổng phí triển khai và bản quyền năm đầu.</p>`;
+    section.innerHTML = `<div class="section-heading"><p>Gói giải pháp kết hợp</p><h2>DIGI Duo và DIGI Complete</h2><p>Mỗi gói áp dụng cùng một hạng Basic, Professional hoặc Enterprise cho tất cả sản phẩm đi kèm.</p></div><div class="bundle-grid"></div><p class="bundle-note">Duo giảm phí trên sản phẩm thứ hai. Complete giảm trên tổng phí triển khai và bản quyền năm đầu.</p>`;
     const grid = section.querySelector('.bundle-grid');
     const bundleImages = { duo01: 'DIGIneighbourhood.png', duo02: 'DIGIland.png', duo03: 'DIGIneighbourhood.png', complete: 'DIGIhouse.png' };
     Object.entries(bundleDefs).forEach(([id, bundle]) => {
