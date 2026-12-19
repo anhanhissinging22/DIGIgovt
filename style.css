@@ -494,7 +494,7 @@ main > .section.policies a { font-weight: 500; }
 .cart-grand-total { margin-top: 16px; padding: 14px; border-radius: 8px; color: var(--primary-dark); background: var(--raised); font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* Keep card hover behavior consistent across the home, product and article pages. */
-.product-card, .plan-card, .bundle-card, .features article,
+.product-card, .plan-card, .bundle-card, .feature-group, .features article,
 .solution-list article, .advantage-list article,
 .document-page .related-articles article {
   box-shadow: 0 6px 18px rgb(31 27 22 / 4%);
@@ -503,6 +503,7 @@ main > .section.policies a { font-weight: 500; }
 .product-card:hover, .product-card:focus-within,
 .plan-card:hover, .plan-card:focus-within,
 .bundle-card:hover, .bundle-card:focus-within,
+.feature-group:hover, .feature-group:focus-within,
 .features article:hover, .features article:focus-within,
 .solution-list article:hover, .solution-list article:focus-within,
 .advantage-list article:hover, .advantage-list article:focus-within,
@@ -513,7 +514,7 @@ main > .section.policies a { font-weight: 500; }
   box-shadow: 0 14px 32px rgb(31 27 22 / 9%);
 }
 @media (hover: none), (prefers-reduced-motion: reduce) {
-  .product-card:hover, .plan-card:hover, .bundle-card:hover, .features article:hover,
+  .product-card:hover, .plan-card:hover, .bundle-card:hover, .feature-group:hover, .features article:hover,
   .solution-list article:hover, .advantage-list article:hover,
   .document-page .related-articles article:hover { transform: none; }
 }
