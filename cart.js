@@ -80,7 +80,7 @@
   const dialog = document.createElement('dialog');
   dialog.className = 'cart-dialog';
   dialog.setAttribute('aria-labelledby', 'cart-title');
-  dialog.innerHTML = `<div class="cart-panel"><div class="cart-heading"><div><p class="cart-kicker">Các gói đã chọn</p><h2 id="cart-title">Giỏ hàng</h2></div><button class="cart-close" type="button" aria-label="Đóng giỏ hàng">×</button></div><p class="cart-intro">Tổng hợp sản phẩm để gửi yêu cầu tư vấn đến DIGIgovt</p><p class="cart-empty">Giỏ hàng đang trống</p><ul class="cart-items" aria-live="polite"></ul><div class="cart-grand-total" hidden></div><div class="cart-footer"><button class="cart-clear" type="button">Xóa danh sách</button><button class="cart-continue" type="button">Điền vào form tư vấn</button></div></div>`;
+  dialog.innerHTML = `<div class="cart-panel"><div class="cart-heading"><div><p class="cart-kicker">Các gói đã chọn</p><h2 id="cart-title">Giỏ hàng</h2></div><button class="cart-close" type="button" aria-label="Đóng giỏ hàng">×</button></div><p class="cart-empty">Giỏ hàng đang trống</p><ul class="cart-items" aria-live="polite"></ul><div class="cart-grand-total" hidden></div><div class="cart-footer"><button class="cart-clear" type="button">Xóa danh sách</button><button class="cart-continue" type="button">Điền vào form tư vấn</button></div></div>`;
   document.body.append(dialog);
 
   const headerActions = document.querySelector('.header-actions');
@@ -189,10 +189,15 @@
       row.className = 'cart-row';
       const details = document.createElement('div');
       const title = document.createElement('strong');
-      const breakdown = document.createElement('small');
+      const price = document.createElement('p');
+      price.className = 'cart-row-price';
+      const priceLabel = document.createElement('span');
+      priceLabel.textContent = 'Tổng năm đầu';
+      const priceAmount = document.createElement('strong');
+      priceAmount.textContent = money(totals(item).yearOne);
       title.textContent = item.name;
-      breakdown.textContent = formatBreakdown(item);
-      details.append(title, breakdown);
+      price.append(priceLabel, priceAmount);
+      details.append(title, price);
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.className = 'cart-remove';
