@@ -467,13 +467,8 @@ main > .section.policies a { font-weight: 500; }
 .bundle-price-summary { margin: 0 0 18px; }
 .bundle-tier-picker { margin-bottom: 10px !important; }
 .bundle-tier-picker li { padding: 0 !important; }
-.bundle-tier-picker li:hover { color: var(--primary-dark); background: rgb(11 109 112 / 7%); }
 .bundle-tier-picker li.price-tier-basic:not(.is-selected) { color: var(--ink-soft); background: transparent; font-weight: 400; }
 .bundle-tier-picker li.is-selected { color: var(--primary-dark); background: rgb(11 109 112 / 7%); font-weight: 500; }
-.bundle-price-row { position: relative; display: flex; width: 100%; min-height: 32px; align-items: baseline; justify-content: space-between; gap: 8px; padding: 5px 7px; border-radius: 6px; color: inherit; cursor: pointer; font-size: .82rem; }
-.bundle-price-row:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
-.bundle-price-row input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.bundle-price-row strong { color: var(--ink); font-size: .82rem; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
 .bundle-composition { min-height: 3.2em; margin: -4px 0 12px; color: var(--ink-soft); font-size: .9rem; line-height: 1.55; }
 .bundle-composition strong { color: var(--primary-dark); font-weight: 600; }
 .bundle-card > .cart-add { width: 100%; margin-top: auto; }
