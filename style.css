@@ -498,7 +498,6 @@ main > .section.policies a { font-weight: 500; }
   .bundle-card h3 { min-height: 0; }
 }
 
-/* Quiet, consistent interaction feedback across every page. */
 .product-card, .plan-card, .bundle-card, .feature-group, .features article,
 .solution-list article, .advantage-list article, .process-step-content,
 .document-page .related-articles article {
