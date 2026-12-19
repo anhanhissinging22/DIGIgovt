@@ -573,3 +573,74 @@ input:not([type="checkbox"]), textarea, select, .contact-form button, .order-for
     transform: none;
   }
 }
+
+/* Brand and resource landing pages */
+.brand-hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(32px, 6vw, 72px); background: var(--canvas); }
+.brand-hero-copy { max-width: 560px; }
+.brand-hero-copy .eyebrow, .brand-section-heading > p, .resource-hero .eyebrow, .resource-list-heading > div > p, .resource-category { margin-bottom: 12px; color: var(--primary-dark); font-size: .9rem; font-weight: 500; }
+.brand-hero-copy h2 { max-width: 17ch; margin-bottom: 18px; font-size: clamp(2.1rem, 4vw, 3.35rem); font-weight: 500; letter-spacing: -.025em; line-height: 1.12; }
+.brand-hero-copy > p:not(.eyebrow) { max-width: 58ch; margin-bottom: 24px; color: var(--ink-soft); font-size: 1.04rem; }
+.brand-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.brand-text-link { font-weight: 500; }
+.brand-hero-visual { position: relative; margin: 0; overflow: hidden; border-radius: 16px; background: var(--raised); }
+.brand-hero-visual img { width: 100%; aspect-ratio: 1.45; object-fit: cover; }
+.brand-hero-visual figcaption { position: absolute; inset: auto 0 0; padding: 34px 20px 16px; color: #fff; background: linear-gradient(transparent, rgb(25 24 22 / 62%)); font-size: .88rem; }
+.brand-story { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: clamp(28px, 6vw, 80px); background: var(--surface); }
+.brand-section-heading { max-width: 760px; margin: 0 auto 36px; text-align: center; }
+.brand-story .brand-section-heading { margin: 0; text-align: left; }
+.brand-section-heading h2 { margin-bottom: 0; font-size: clamp(1.8rem, 3.2vw, 2.45rem); font-weight: 500; letter-spacing: -.02em; }
+.brand-story-content { padding: clamp(22px, 4vw, 36px); border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.brand-story-content p { color: var(--ink-soft); }
+.brand-story-content p:last-child { margin-bottom: 0; }
+.brand-principles { background: var(--canvas); }
+.brand-value-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.brand-value-grid article { min-height: 200px; padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.brand-value-index { display: inline-grid; width: 38px; height: 38px; place-items: center; margin-bottom: 18px; border-radius: 11px; color: var(--primary-dark); background: #e7f2ef; font-size: .8rem; font-weight: 600; }
+.brand-value-grid h3 { margin-bottom: 8px; font-size: 1.04rem; font-weight: 500; }
+.brand-value-grid p { margin-bottom: 0; color: var(--ink-soft); font-size: .9rem; }
+.brand-ecosystem { background: var(--surface); }
+.brand-product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.brand-product-grid article { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.brand-product-grid img { width: 100%; aspect-ratio: 1.7; object-fit: cover; }
+.brand-product-grid article > div { padding: 18px 20px 20px; }
+.brand-product-grid p { margin-bottom: 6px; color: var(--primary-dark); font-size: .86rem; }
+.brand-product-grid h3 { margin-bottom: 14px; font-size: 1.16rem; font-weight: 500; }
+.brand-product-grid a, .resource-read-link { font-weight: 500; }
+.brand-contact-cta, .resource-contact-cta { display: grid; justify-items: center; text-align: center; background: var(--canvas); }
+.brand-contact-cta > p { margin-bottom: 10px; color: var(--primary-dark); font-weight: 500; }
+.brand-contact-cta h2, .resource-contact-cta h2 { max-width: 22ch; margin-bottom: 22px; font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 500; }
+.resource-hero { background: var(--canvas); }
+.resource-hero h2 { max-width: 20ch; margin-bottom: 14px; font-size: clamp(2.2rem, 4vw, 3.3rem); font-weight: 500; letter-spacing: -.025em; }
+.resource-hero > p:last-child { max-width: 66ch; margin-bottom: 0; color: var(--ink-soft); font-size: 1.04rem; }
+.resource-list-section { background: var(--surface); }
+.resource-list-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; max-width: 1000px; margin: 0 auto 24px; }
+.resource-list-heading > div > p { margin-bottom: 6px; }
+.resource-list-heading h2 { margin-bottom: 0; font-size: clamp(1.6rem, 2.8vw, 2.1rem); font-weight: 500; }
+.resource-list-heading > span { color: var(--muted); font-size: .9rem; }
+.resource-list { display: grid; max-width: 1000px; margin: 0 auto; }
+.resource-card { display: grid; grid-template-columns: minmax(220px, .75fr) minmax(0, 1.25fr); overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.resource-card-image { min-height: 240px; background: var(--raised); }
+.resource-card-image img { width: 100%; height: 100%; object-fit: cover; }
+.resource-card-content { align-self: center; padding: clamp(22px, 4vw, 36px); }
+.resource-category { margin-bottom: 10px; font-size: .82rem; }
+.resource-card h3 { margin-bottom: 12px; font-size: clamp(1.2rem, 2.2vw, 1.55rem); font-weight: 500; line-height: 1.35; }
+.resource-card h3 a { color: var(--ink); text-decoration: none; }
+.resource-card h3 a:hover { color: var(--primary-dark); }
+.resource-card-content > p:not(.resource-category) { margin-bottom: 16px; color: var(--ink-soft); font-size: .94rem; }
+.resource-contact-cta { background: var(--canvas); }
+.resource-contact-cta > p { max-width: 60ch; margin: -8px 0 22px; color: var(--ink-soft); }
+@media (max-width: 980px) {
+  .brand-value-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .brand-hero, .brand-story { grid-template-columns: 1fr; }
+  .brand-hero { gap: 28px; }
+  .brand-hero-copy h2 { max-width: 18ch; }
+  .brand-story { gap: 24px; }
+  .brand-story .brand-section-heading { max-width: none; }
+  .brand-value-grid, .brand-product-grid { grid-template-columns: 1fr; }
+  .brand-value-grid article { min-height: 0; }
+  .resource-list-heading { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .resource-card { grid-template-columns: 1fr; }
+  .resource-card-image { min-height: 0; aspect-ratio: 1.7; }
+}
