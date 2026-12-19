@@ -96,10 +96,6 @@
     dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
   }
 
-  function bundlePrice(id, tier) {
-    const bundle = bundleDefs[id];
-    return totals(bundleItem(id, bundle.products.map(() => tier))).yearOne;
-  }
   function mountPricing() {
     const heading = document.querySelector('.hero-copy h1');
     if (!heading) return;
@@ -124,32 +120,6 @@
     jump.href = '#goi-dich-vu';
     jump.textContent = 'Xem các gói dịch vụ';
     document.querySelector('.hero-copy')?.append(jump);
-  }
-
-  function mountBundles() {
-    const products = document.querySelector('#products');
-    if (!products || !document.body.classList.contains('products-page') || document.querySelector('#bundles')) return;
-    const section = document.createElement('section');
-    section.id = 'bundles';
-    section.className = 'bundles-section';
-    section.innerHTML = `<div class="section-heading"><p>Gói giải pháp kết hợp</p><h2>DIGI Duo và DIGI Complete</h2><p>Mỗi gói áp dụng cùng một hạng Basic, Professional hoặc Enterprise cho tất cả sản phẩm đi kèm.</p></div><div class="bundle-grid"></div><p class="bundle-note">Duo giảm phí trên sản phẩm thứ hai. Complete giảm trên tổng phí triển khai và bản quyền năm đầu.</p>`;
-    const grid = section.querySelector('.bundle-grid');
-    const bundleImages = { duo01: 'DIGIneighbourhood.png', duo02: 'DIGIland.png', duo03: 'DIGIneighbourhood.png', complete: 'DIGIhouse.png' };
-    Object.entries(bundleDefs).forEach(([id, bundle]) => {
-      const card = document.createElement('article');
-      card.className = `bundle-card${id === 'complete' ? ' bundle-complete' : ''}`;
-      card.dataset.bundleId = id;
-      const tiers = ['basic', 'professional', 'enterprise'];
-      const priceRows = tiers.map(tier => `<li class="price-tier-${tier}"><span>${tier[0].toUpperCase()}${tier.slice(1)}</span><strong>${money(bundlePrice(id, tier))}</strong></li>`).join('');
-      const productNames = bundle.products.map(product => `<strong>${catalog[product].name}</strong>`);
-      const composition = productNames.length > 2 ? `${productNames.slice(0, -1).join(', ')} và ${productNames[productNames.length - 1]}` : productNames.join(' và ');
-      const discounts = id === 'complete'
-        ? '<div><span>Giảm phí triển khai</span><strong>12%</strong></div><div><span>Giảm bản quyền năm đầu</span><strong>10%</strong></div>'
-        : '<div><span>Giảm phí triển khai</span><strong>8%</strong></div><div><span>Giảm bản quyền sản phẩm thứ hai</span><strong>5%</strong></div>';
-      card.innerHTML = `<div class="bundle-visual"><img src="${bundleImages[id]}" alt="${bundle.name}" loading="lazy"></div><p class="plan-tier">${id === 'complete' ? 'Hệ sinh thái đầy đủ' : 'Gói kết hợp'}</p><h3>${bundle.name}</h3><p class="bundle-composition">Gồm ${composition}</p><div class="bundle-discount">${discounts}</div><div class="product-price-summary"><div class="product-price-lead"><span>Chỉ từ</span><strong>${money(bundlePrice(id, 'basic'), 'VNĐ')}</strong><small>cho năm đầu</small></div><ul>${priceRows}</ul></div><button class="cart-add" type="button" data-cart-bundle="${id}">Thêm vào giỏ hàng</button>`;
-      grid.append(card);
-    });
-    products.querySelector('.product-list')?.after(section);
   }
 
   function mountHomepagePrices() {
@@ -276,7 +246,6 @@
   });
 
   mountPricing();
-  mountBundles();
   mountHomepagePrices();
   render();
   try {
