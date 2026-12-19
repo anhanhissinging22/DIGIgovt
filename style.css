@@ -499,6 +499,7 @@ main > .section.policies a { font-weight: 500; }
   .feature-panel { grid-template-columns: 1fr; }
   .plan-grid, .bundle-grid { grid-template-columns: 1fr; }
   .plan-card, .bundle-card { padding: 20px; }
+  .bundle-visual { margin: -20px -20px 20px; }
   .feature-group { padding: 20px; }
   .price-link { margin: 8px 0 0; }
   .bundle-card h3 { min-height: 0; }
