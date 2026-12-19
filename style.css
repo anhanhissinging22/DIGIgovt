@@ -578,7 +578,7 @@ input:not([type="checkbox"]), textarea, select, .contact-form button, .order-for
 .brand-hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(32px, 6vw, 72px); background: var(--canvas); }
 .brand-hero-copy { max-width: 560px; }
 .brand-hero-copy .eyebrow, .brand-section-heading > p, .resource-hero .eyebrow, .resource-list-heading > div > p, .resource-category { margin-bottom: 12px; color: var(--primary-dark); font-size: .9rem; font-weight: 500; }
-.brand-hero-copy h2 { max-width: 17ch; margin-bottom: 18px; font-size: clamp(2.1rem, 4vw, 3.35rem); font-weight: 500; letter-spacing: -.025em; line-height: 1.12; }
+.brand-hero-copy h1 { max-width: 17ch; margin-bottom: 18px; font-size: clamp(2.1rem, 4vw, 3.35rem); font-weight: 500; letter-spacing: -.025em; line-height: 1.12; }
 .brand-hero-copy > p:not(.eyebrow) { max-width: 58ch; margin-bottom: 24px; color: var(--ink-soft); font-size: 1.04rem; }
 .brand-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .brand-text-link { font-weight: 500; }
@@ -610,7 +610,7 @@ input:not([type="checkbox"]), textarea, select, .contact-form button, .order-for
 .brand-contact-cta > p { margin-bottom: 10px; color: var(--primary-dark); font-weight: 500; }
 .brand-contact-cta h2, .resource-contact-cta h2 { max-width: 22ch; margin-bottom: 22px; font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 500; }
 .resource-hero { background: var(--canvas); }
-.resource-hero h2 { max-width: 20ch; margin-bottom: 14px; font-size: clamp(2.2rem, 4vw, 3.3rem); font-weight: 500; letter-spacing: -.025em; }
+.resource-hero h1 { max-width: 20ch; margin-bottom: 14px; font-size: clamp(2.2rem, 4vw, 3.3rem); font-weight: 500; letter-spacing: -.025em; }
 .resource-hero > p:last-child { max-width: 66ch; margin-bottom: 0; color: var(--ink-soft); font-size: 1.04rem; }
 .resource-list-section { background: var(--surface); }
 .resource-list-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; max-width: 1000px; margin: 0 auto 24px; }
@@ -635,7 +635,7 @@ input:not([type="checkbox"]), textarea, select, .contact-form button, .order-for
 @media (max-width: 680px) {
   .brand-hero, .brand-story { grid-template-columns: 1fr; }
   .brand-hero { gap: 28px; }
-  .brand-hero-copy h2 { max-width: 18ch; }
+  .brand-hero-copy h1 { max-width: 18ch; }
   .brand-story { gap: 24px; }
   .brand-story .brand-section-heading { max-width: none; }
   .brand-value-grid, .brand-product-grid { grid-template-columns: 1fr; }
