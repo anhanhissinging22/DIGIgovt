@@ -140,7 +140,9 @@
       card.dataset.bundleId = id;
       const tiers = ['basic', 'professional', 'enterprise'];
       const priceRows = tiers.map((tier, index) => `<li class="price-tier-${tier}${index === 0 ? ' is-selected' : ''}"><label class="bundle-price-row"><input class="bundle-tier" type="radio" name="bundle-tier-${id}" value="${tier}"${index === 0 ? ' checked' : ''}><span>${tier[0].toUpperCase()}${tier.slice(1)}</span><strong>${money(bundlePrice(id, tier))}</strong></label></li>`).join('');
-      card.innerHTML = `<div class="bundle-visual"><img src="${bundleImages[id]}" alt="${bundle.name}" loading="lazy"></div><p class="plan-tier">${id === 'complete' ? 'Hệ sinh thái đầy đủ' : 'Gói kết hợp'}</p><h3>${bundle.name}</h3><p class="bundle-discount">${id === 'complete' ? 'Giảm 12% phí triển khai · Giảm 10% bản quyền năm đầu' : 'Giảm 8% phí triển khai · Giảm 5% bản quyền hằng năm của sản phẩm thứ hai'}</p><div class="product-price-summary bundle-price-summary"><div class="product-price-lead"><span>Chỉ từ</span><strong>${money(bundlePrice(id, 'basic'), 'VNĐ')}</strong><small>cho năm đầu</small></div><ul class="bundle-tier-picker" role="radiogroup" aria-label="Chọn hạng áp dụng cho tất cả sản phẩm">${priceRows}</ul></div><div class="bundle-products-included"><span>Sản phẩm trong gói</span><ul>${bundle.products.map(product => `<li>${catalog[product].name}</li>`).join('')}</ul></div><button class="cart-add" type="button" data-cart-bundle="${id}">Thêm bộ giải pháp vào giỏ</button>`;
+      const productNames = bundle.products.map(product => `<strong>${catalog[product].name}</strong>`);
+      const composition = productNames.length > 2 ? `${productNames.slice(0, -1).join(', ')} và ${productNames.at(-1)}` : productNames.join(' và ');
+      card.innerHTML = `<div class="bundle-visual"><img src="${bundleImages[id]}" alt="${bundle.name}" loading="lazy"></div><p class="plan-tier">${id === 'complete' ? 'Hệ sinh thái đầy đủ' : 'Gói kết hợp'}</p><h3>${bundle.name}</h3><p class="bundle-composition">Gồm ${composition}</p><p class="bundle-discount">${id === 'complete' ? 'Giảm 12% phí triển khai · Giảm 10% bản quyền năm đầu' : 'Giảm 8% phí triển khai · Giảm 5% bản quyền hằng năm của sản phẩm thứ hai'}</p><div class="product-price-summary bundle-price-summary"><div class="product-price-lead"><span>Chỉ từ</span><strong>${money(bundlePrice(id, 'basic'), 'VNĐ')}</strong><small>cho năm đầu</small></div><ul class="bundle-tier-picker" role="radiogroup" aria-label="Chọn hạng áp dụng cho tất cả sản phẩm">${priceRows}</ul></div><button class="cart-add" type="button" data-cart-bundle="${id}">Thêm vào giỏ hàng</button>`;
       grid.append(card);
     });
     products.querySelector('.product-list')?.after(section);
@@ -159,6 +161,18 @@
       prices.innerHTML = `<div class="product-price-lead"><span>Chỉ từ</span><strong>${money(startingPrice, 'VNĐ')}</strong><small>cho năm đầu</small></div><ul>${rows}</ul><a href="${product === 'neighbourhood' ? 'digineighbourhood.html' : product === 'land' ? 'digiland.html' : 'digihouse.html'}#goi-dich-vu">Xem bảng giá chi tiết</a>`;
       const action = card.querySelector('.product-content > a');
       action?.before(prices);
+      if (document.body.classList.contains('products-page') && action) {
+        const actions = document.createElement('div');
+        actions.className = 'product-actions';
+        const addButton = document.createElement('button');
+        addButton.className = 'cart-add';
+        addButton.type = 'button';
+        addButton.dataset.cartProduct = product;
+        addButton.dataset.cartTier = 'basic';
+        addButton.textContent = 'Thêm vào giỏ hàng';
+        action.replaceWith(actions);
+        actions.append(action, addButton);
+      }
     });
   }
 
