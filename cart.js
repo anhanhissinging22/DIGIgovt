@@ -96,34 +96,6 @@
     dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
   }
 
-  function mountHomepagePrices() {
-    document.querySelectorAll('.product-card').forEach(card => {
-      const heading = card.querySelector('h3')?.textContent.trim().toLowerCase() || '';
-      const product = heading.includes('neighbour') ? 'neighbourhood' : heading.includes('land') ? 'land' : heading.includes('house') ? 'house' : null;
-      if (!product || card.querySelector('.product-price-summary')) return;
-      const plans = Object.entries(catalog[product].plans);
-      const startingPrice = plans[0][1].deployment + plans[0][1].license;
-      const rows = plans.map(([tier, plan]) => `<li class="price-tier-${tier}"><span>${tier[0].toUpperCase()}${tier.slice(1)}</span><strong>${money(plan.deployment + plan.license)}</strong></li>`).join('');
-      const prices = document.createElement('div');
-      prices.className = 'product-price-summary';
-      prices.innerHTML = `<div class="product-price-lead"><span>Chỉ từ</span><strong>${money(startingPrice, 'VNĐ')}</strong><small>cho năm đầu</small></div><ul>${rows}</ul><a href="${product === 'neighbourhood' ? 'digineighbourhood.html' : product === 'land' ? 'digiland.html' : 'digihouse.html'}#goi-dich-vu">Xem bảng giá chi tiết</a>`;
-      const action = card.querySelector('.product-content > a');
-      action?.before(prices);
-      if (document.body.classList.contains('products-page') && action) {
-        const actions = document.createElement('div');
-        actions.className = 'product-actions';
-        const addButton = document.createElement('button');
-        addButton.className = 'cart-add';
-        addButton.type = 'button';
-        addButton.dataset.cartProduct = product;
-        addButton.dataset.cartTier = 'basic';
-        addButton.textContent = 'Thêm vào giỏ hàng';
-        action.replaceWith(actions);
-        actions.append(action, addButton);
-      }
-    });
-  }
-
   function save() { try { localStorage.setItem(storageKey, JSON.stringify(items)); } catch { /* Keep the cart available for this page view. */ } }
   function render() {
     const list = dialog.querySelector('.cart-items');
@@ -219,7 +191,6 @@
     field.focus({ preventScroll: true });
   });
 
-  mountHomepagePrices();
   render();
   try {
     const pending = sessionStorage.getItem('digigovt-pending-consultation');
