@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tìm hiểu về DIGIgovt, thương hiệu phát triển giải pháp công nghệ số cho chính quyền và cơ quan quản lý nhà nước.">
+    <title>Về chúng tôi | DIGIgovt</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="cart.js" defer></script>
+
+    <style>
+        /* ===== DIGIgovt | About page ===== */
+        body.brand-page {
+            --brand-ink: #102b46;
+            --brand-muted: #64758a;
+            --brand-blue: #1769aa;
+            --brand-cyan: #27a9c7;
+            --brand-pale: #eef7fc;
+            --brand-line: #dce8f1;
+            background: #f7fafc;
+            color: var(--brand-ink);
+        }
+        .brand-page main { overflow: hidden; }
+        .brand-page .brand-hero {
+            position: relative;
+            isolation: isolate;
+            display: grid;
+            grid-template-columns: minmax(0, 1.02fr) minmax(380px, .98fr);
+            align-items: center;
+            gap: clamp(28px, 5vw, 76px);
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: clamp(58px, 8vw, 108px) 28px 76px;
+        }
+        .brand-page .brand-hero::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            width: 620px; height: 620px;
+            right: -240px; top: -280px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(39,169,199,.16), rgba(39,169,199,0) 68%);
+        }
+        .brand-page .brand-hero-copy { max-width: 620px; }
+        .brand-page .eyebrow,
+        .brand-page .brand-section-heading > p,
+        .brand-page .brand-contact-cta > p {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin: 0 0 17px;
+            color: var(--brand-blue);
+            font-size: .78rem;
+            font-weight: 800;
+            letter-spacing: .13em;
+            text-transform: uppercase;
+        }
+        .brand-page .eyebrow::before {
+            content: "";
+            width: 25px; height: 2px;
+            border-radius: 4px;
+            background: var(--brand-cyan);
+        }
+        .brand-page .brand-hero-copy h1 {
+            max-width: 650px;
+            margin: 0 0 22px;
+            color: var(--brand-ink);
+            font-size: clamp(2.45rem, 5vw, 4.4rem);
+            line-height: 1.08;
+            letter-spacing: -.045em;
+        }
+        .brand-page .brand-hero-copy > p:not(.eyebrow) {
+            max-width: 570px;
+            color: var(--brand-muted);
+            font-size: clamp(1rem, 1.35vw, 1.14rem);
+            line-height: 1.85;
+        }
+        .brand-page .brand-hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 22px;
+            margin-top: 30px;
+        }
+        .brand-page .primary-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 50px;
+            padding: 0 23px;
+            border: 1px solid var(--brand-blue);
+            border-radius: 9px;
+            background: linear-gradient(135deg, #1769aa, #1686b8);
+            box-shadow: 0 10px 24px rgba(23,105,170,.2);
+            color: #fff;
+            font-weight: 750;
+            text-decoration: none;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .brand-page .primary-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(23,105,170,.27);
+        }
+        .brand-page .brand-text-link {
+            color: var(--brand-blue);
+            font-weight: 750;
+            text-decoration: none;
+        }
+        .brand-page .brand-text-link::after {
+            content: " ↗";
+            transition: margin-left .2s ease;
+        }
+        .brand-page .brand-text-link:hover::after { margin-left: 5px; }
+        .brand-page .brand-hero-visual {
+            position: relative;
+            margin: 0;
+            padding: 12px;
+            border: 1px solid rgba(255,255,255,.9);
+            border-radius: 24px;
+            background: rgba(255,255,255,.78);
+            box-shadow: 0 28px 70px rgba(26,66,100,.13);
+            transform: rotate(1deg);
+        }
+        .brand-page .brand-hero-visual::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: 28px -22px -22px 28px;
+            border: 1px solid rgba(39,169,199,.3);
+            border-radius: 24px;
+        }
+        .brand-page .brand-hero-visual img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1.24 / 1;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+        .brand-page .brand-hero-visual figcaption {
+            padding: 13px 8px 4px;
+            color: var(--brand-muted);
+            font-size: .83rem;
+            text-align: center;
+        }
+        .brand-page .brand-story,
+        .brand-page .brand-principles,
+        .brand-page .brand-ecosystem {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 76px 28px;
+        }
+        .brand-page .brand-story {
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            gap: clamp(30px, 7vw, 100px);
+            align-items: start;
+            border-top: 1px solid var(--brand-line);
+        }
+        .brand-page .brand-section-heading h2,
+        .brand-page .brand-contact-cta h2 {
+            margin: 0;
+            color: var(--brand-ink);
+            font-size: clamp(1.85rem, 3.3vw, 2.8rem);
+            line-height: 1.2;
+            letter-spacing: -.035em;
+        }
+        .brand-page .brand-story-content {
+            padding: 5px 0 5px 26px;
+            border-left: 3px solid var(--brand-cyan);
+        }
+        .brand-page .brand-story-content p {
+            margin: 0 0 17px;
+            color: var(--brand-muted);
+            font-size: 1.02rem;
+            line-height: 1.9;
+        }
+        .brand-page .brand-story-content p:last-child { margin-bottom: 0; }
+        .brand-page .brand-story-content strong { color: var(--brand-ink); }
+        .brand-page .brand-principles {
+            max-width: none;
+            padding: 82px max(28px, calc((100% - 1184px)/2));
+            background:
+                radial-gradient(circle at 90% 10%, rgba(39,169,199,.13), transparent 28%),
+                linear-gradient(135deg, #edf6fb, #f6fafc 60%, #edf5fa);
+        }
+        .brand-page .brand-principles .brand-section-heading {
+            max-width: 650px;
+            margin-bottom: 36px;
+        }
+        .brand-page .brand-value-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .brand-page .brand-value-grid article {
+            min-height: 225px;
+            padding: 25px 22px;
+            border: 1px solid rgba(207,224,236,.9);
+            border-radius: 15px;
+            background: rgba(255,255,255,.88);
+            box-shadow: 0 8px 25px rgba(27,65,95,.045);
+            transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+        }
+        .brand-page .brand-value-grid article:hover {
+            transform: translateY(-6px);
+            border-color: rgba(39,169,199,.55);
+            box-shadow: 0 18px 35px rgba(27,65,95,.1);
+        }
+        .brand-page .brand-value-index {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px; height: 42px;
+            margin-bottom: 24px;
+            border-radius: 12px;
+            background: #e5f4fa;
+            color: var(--brand-blue);
+            font-size: .88rem;
+            font-weight: 850;
+        }
+        .brand-page .brand-value-grid h3 {
+            margin: 0 0 10px;
+            color: var(--brand-ink);
+            font-size: 1.08rem;
+            line-height: 1.35;
+        }
+        .brand-page .brand-value-grid p {
+            margin: 0;
+            color: var(--brand-muted);
+            font-size: .92rem;
+            line-height: 1.7;
+        }
+        .brand-page .brand-ecosystem .brand-section-heading {
+            max-width: 690px;
+            margin-bottom: 36px;
+        }
+        .brand-page .brand-product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+        .brand-page .brand-product-grid article {
+            overflow: hidden;
+            border: 1px solid var(--brand-line);
+            border-radius: 17px;
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(25,61,91,.055);
+            transition: transform .22s ease, box-shadow .22s ease;
+        }
+        .brand-page .brand-product-grid article:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 20px 42px rgba(25,61,91,.12);
+        }
+        .brand-page .brand-product-grid article > img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1.55 / 1;
+            object-fit: cover;
+            background: #eaf2f7;
+        }
+        .brand-page .brand-product-grid article > div { padding: 22px 23px 25px; }
+        .brand-page .brand-product-grid article > div > p {
+            margin: 0 0 9px;
+            color: var(--brand-blue);
+            font-size: .75rem;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+        .brand-page .brand-product-grid h3 {
+            margin: 0 0 18px;
+            color: var(--brand-ink);
+            font-size: 1.25rem;
+        }
+        .brand-page .brand-product-grid a {
+            color: var(--brand-blue);
+            font-size: .92rem;
+            font-weight: 750;
+            text-decoration: none;
+        }
+        .brand-page .brand-product-grid a::after { content: " →"; }
+        .brand-page .brand-product-grid a:hover { text-decoration: underline; }
+        .brand-page .brand-contact-cta {
+            position: relative;
+            overflow: hidden;
+            margin: 15px 28px 82px;
+            padding: clamp(42px, 6vw, 70px) 25px;
+            border-radius: 22px;
+            background: linear-gradient(115deg, #103b60, #176da5 62%, #168da9);
+            text-align: center;
+        }
+        .brand-page .brand-contact-cta::before,
+        .brand-page .brand-contact-cta::after {
+            content: "";
+            position: absolute;
+            width: 260px; height: 260px;
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .brand-page .brand-contact-cta::before { left: -100px; top: -160px; }
+        .brand-page .brand-contact-cta::after { right: -80px; bottom: -190px; width: 350px; height: 350px; }
+        .brand-page .brand-contact-cta > p {
+            position: relative;
+            color: #9ee7f2;
+        }
+        .brand-page .brand-contact-cta h2 {
+            position: relative;
+            max-width: 760px;
+            margin: 0 auto 26px;
+            color: #fff;
+        }
+        .brand-page .brand-contact-cta .primary-link {
+            position: relative;
+            border-color: #fff;
+            background: #fff;
+            color: #145b8d;
+            box-shadow: none;
+        }
+        .brand-page a:focus-visible {
+            outline: 3px solid #f0b84b;
+            outline-offset: 4px;
+            border-radius: 4px;
+        }
+        @media (max-width: 900px) {
+            .brand-page .brand-hero { grid-template-columns: 1fr  .9fr; gap: 28px; }
+            .brand-page .brand-value-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .brand-page .brand-story { gap: 35px; }
+        }
+        @media (max-width: 680px) {
+            .brand-page .brand-hero {
+                grid-template-columns: 1fr;
+                padding-top: 52px;
+                padding-bottom: 55px;
+            }
+            .brand-page .brand-hero-copy h1 { font-size: clamp(2.25rem, 10vw, 3.2rem); }
+            .brand-page .brand-hero-visual { max-width: 560px; margin: 8px auto 0; }
+            .brand-page .brand-story { grid-template-columns: 1fr; padding-top: 55px; padding-bottom: 55px; }
+            .brand-page .brand-story-content { margin-top: -8px; }
+            .brand-page .brand-principles { padding-top: 58px; padding-bottom: 58px; }
+            .brand-page .brand-product-grid { grid-template-columns: 1fr; }
+            .brand-page .brand-product-grid article { display: grid; grid-template-columns: minmax(115px, .8fr) 1.2fr; }
+            .brand-page .brand-product-grid article > img { height: 100%; min-height: 160px; aspect-ratio: auto; }
+            .brand-page .brand-product-grid article > div { align-self: center; padding: 18px; }
+            .brand-page .brand-contact-cta { margin: 0 16px 55px; }
+        }
+        @media (max-width: 420px) {
+            .brand-page .brand-value-grid { grid-template-columns: 1fr; }
+            .brand-page .brand-value-grid article { min-height: auto; }
+            .brand-page .brand-hero-actions { align-items: flex-start; flex-direction: column; gap: 17px; }
+            .brand-page .brand-product-grid article { grid-template-columns: 1fr; }
+            .brand-page .brand-product-grid article > img { min-height: 0; aspect-ratio: 1.7 / 1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .brand-page *, .brand-page *::before, .brand-page *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+    </style>
+
+</head>
+<body class="brand-page">
+    <header>
+        <div class="logo">
+            <a href="index.html#home"><h1>DIGIgovt</h1></a>
+            <p>Giải pháp chính quyền số</p>
+        </div>
+        <nav aria-label="Điều hướng chính">
+            <ul>
+                <li><a href="index.html#home">Trang chủ</a></li>
+                <li><a href="vechungtoi.html" aria-current="page">Giới thiệu</a></li>
+                <li><a href="sanpham.html#products">Sản phẩm</a></li>
+                <li><a href="tailieu.html">Tài liệu</a></li>
+                <li><a href="index.html#contact">Liên hệ</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions"><a href="index.html#contact">Đăng ký tư vấn</a></div>
+    </header>
+    <main>
+        <section class="brand-hero">
+            <div class="brand-hero-copy">
+                <p class="eyebrow">Về DIGIgovt</p>
+                <h1>Đồng hành cùng chính quyền trong kỷ nguyên số</h1>
+                <p>DIGIgovt phát triển các sản phẩm phần mềm và giải pháp công nghệ số dành cho cơ quan nhà nước, đơn vị hành chính và chính quyền địa phương.</p>
+                <div class="brand-hero-actions">
+                    <a class="primary-link" href="sanpham.html#products">Khám phá sản phẩm</a>
+                    <a class="brand-text-link" href="index.html#contact">Liên hệ với chúng tôi</a>
+                </div>
+            </div>
+            <figure class="brand-hero-visual">
+                <img src="heroimage.png" alt="Minh họa hệ sinh thái giải pháp chính quyền số DIGIgovt" fetchpriority="high">
+                <figcaption>Công nghệ số phục vụ quản trị địa phương.</figcaption>
+            </figure>
+        </section>
+        <section class="brand-story">
+            <div class="brand-section-heading">
+                <p>Câu chuyện thương hiệu</p>
+                <h2>Công nghệ phù hợp với nghiệp vụ thực tế</h2>
+            </div>
+            <div class="brand-story-content">
+                <p><strong>Từ nhu cầu thực tiễn đến giải pháp số.</strong> Mỗi sản phẩm hướng tới việc hỗ trợ đơn vị tổ chức thông tin, theo dõi quy trình và phối hợp công việc thuận tiện hơn.</p>
+                <p><strong>DIGIgovt</strong> là thương hiệu cung cấp sản phẩm phần mềm và dịch vụ giải pháp chuyển đổi số cho cơ quan nhà nước và đơn vị hành chính.</p>
+                <p>Chúng tôi tập trung nghiên cứu, phát triển những giải pháp phù hợp với đặc thù quản lý nhà nước, hướng tới hệ thống quản trị đồng bộ, minh bạch và hiệu quả. Sản phẩm được định hướng từ nhu cầu nghiệp vụ, dữ liệu và quy trình vận hành tại địa phương.</p>
+            </div>
+        </section>
+        <section class="brand-principles">
+            <div class="brand-section-heading">
+                <p>Định hướng của chúng tôi</p>
+                <h2>Số hóa để công việc quản lý rõ ràng và liền mạch hơn</h2>
+            </div>
+            <div class="brand-value-grid">
+                <article>
+                    <span class="brand-value-index">01</span>
+                    <h3>Chuyên biệt theo nghiệp vụ</h3>
+                    <p>Phát triển phần mềm gắn với quy trình và đặc thù quản lý của từng lĩnh vực.</p>
+                </article>
+                <article>
+                    <span class="brand-value-index">02</span>
+                    <h3>Dữ liệu có tổ chức</h3>
+                    <p>Hỗ trợ số hóa, tập trung và khai thác thông tin phục vụ công tác quản lý.</p>
+                </article>
+                <article>
+                    <span class="brand-value-index">03</span>
+                    <h3>Quản trị hiệu quả</h3>
+                    <p>Hướng tới quy trình làm việc đồng bộ, minh bạch và thuận tiện theo dõi.</p>
+                </article>
+                <article>
+                    <span class="brand-value-index">04</span>
+                    <h3>Đồng hành triển khai</h3>
+                    <p>Hỗ trợ tư vấn, đào tạo, vận hành và nâng cấp hệ thống theo nhu cầu.</p>
+                </article>
+            </div>
+        </section>
+        <section class="brand-ecosystem">
+            <div class="brand-section-heading">
+                <p>Hệ sinh thái DIGIgovt</p>
+                <h2>Các giải pháp cho những lĩnh vực quản lý địa phương</h2>
+            </div>
+            <div class="brand-product-grid">
+                <article>
+                    <img src="DIGIneighbourhood.png" alt="Hình ảnh minh họa giải pháp DIGIneighbourhood" loading="lazy">
+                    <div><p>Văn hóa - xã hội</p><h3>DIGIneighbourhood</h3><a href="digineighbourhood.html">Tìm hiểu giải pháp</a></div>
+                </article>
+                <article>
+                    <img src="DIGIland.png" alt="Hình ảnh minh họa giải pháp DIGIland" loading="lazy">
+                    <div><p>Hạ tầng - Đô thị - Môi trường</p><h3>DIGIland</h3><a href="digiland.html">Tìm hiểu giải pháp</a></div>
+                </article>
+                <article>
+                    <img src="DIGIhouse.png" alt="Hình ảnh minh họa giải pháp DIGIhouse" loading="lazy">
+                    <div><p>Kinh tế</p><h3>DIGIhouse</h3><a href="digihouse.html">Tìm hiểu giải pháp</a></div>
+                </article>
+            </div>
+        </section>
+        <section class="brand-contact-cta">
+            <p>Cùng chuyển đổi số</p>
+            <h2>Hãy cùng tìm giải pháp phù hợp với nhu cầu của đơn vị</h2>
+            <a class="primary-link" href="index.html#contact">Đăng ký tư vấn</a>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-brand"><h2>DIGIgovt</h2><p>Digital Government Solutions</p><p>Giải pháp công nghệ số dành cho chính quyền và cơ quan quản lý nhà nước.</p></div>
+        <div class="footer-links"><h3>Khám phá</h3><ul><li><a href="vechungtoi.html">Giới thiệu</a></li><li><a href="tailieu.html">Tài liệu</a></li><li><a href="index.html#contact">Liên hệ</a></li></ul></div>
+        <div class="footer-products"><h3>Sản phẩm</h3><ul><li><a href="digineighbourhood.html">DIGIneighbourhood</a></li><li><a href="digiland.html">DIGIland</a></li><li><a href="digihouse.html">DIGIhouse</a></li></ul></div>
+        <div class="footer-contact"><h3>Thông tin liên hệ</h3><p>Email: nguyentrananh.dtn@hadong.gov.vn</p><p>Điện thoại: 0865 642 238</p><p>Địa chỉ: Số 2 Phố Hà Cầu, Phường Hà Đông, Thành phố Hà Nội</p></div>
+        <div class="footer-project"><h3>Bài tập lớn</h3><p><strong>Đề tài:</strong> XÂY DỰNG VÀ KIỂM THỬ TƯƠNG THÍCH ĐA TRÌNH DUYỆT TRANG WEBSITE GIỚI THIỆU THƯƠNG HIỆU DIGIGOVT</p><p><strong>Giảng viên hướng dẫn:</strong> ThS. Vũ Minh Ngọc</p><p><strong>Nhóm thực hiện:</strong> Nhóm 1 - Lớp 66TMĐT2</p></div>
+        <div class="footer-members"><h3>Thành viên nhóm:</h3><p>Nguyễn Trần Anh</p><p>Ngô Thị Phương Anh</p><p>Nguyễn Thị Hương Giang</p><p>Phạm Ngọc Tuấn Hùng</p><p>Nguyễn Lê Huy</p><p>Hoàng Thu Thảo</p><p>Nguyễn Thái Vinh</p></div>
+        <div class="footer-bottom"><p>&copy; 2026 DIGIgovt. All rights reserved.</p></div>
+    </footer>
+</body>
+</html>
