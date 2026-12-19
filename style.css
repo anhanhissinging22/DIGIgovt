@@ -464,11 +464,6 @@ main > .section.policies a { font-weight: 500; }
 .bundle-discount > div { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border: 1px solid #d9e7e3; border-radius: 8px; color: var(--ink-soft); background: #edf4f2; }
 .bundle-discount span { font-size: .78rem; line-height: 1.4; }
 .bundle-discount strong { flex: 0 0 auto; color: var(--primary-dark); font-size: 1.1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.bundle-price-summary { margin: 0 0 18px; }
-.bundle-tier-picker { margin-bottom: 10px !important; }
-.bundle-tier-picker li { padding: 0 !important; }
-.bundle-tier-picker li.price-tier-basic:not(.is-selected) { color: var(--ink-soft); background: transparent; font-weight: 400; }
-.bundle-tier-picker li.is-selected { color: var(--primary-dark); background: rgb(11 109 112 / 7%); font-weight: 500; }
 .bundle-composition { min-height: 3.2em; margin: -4px 0 12px; color: var(--ink-soft); font-size: .9rem; line-height: 1.55; }
 .bundle-composition strong { color: var(--primary-dark); font-weight: 600; }
 .bundle-card > .cart-add { width: 100%; margin-top: auto; }
